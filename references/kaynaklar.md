@@ -9,7 +9,7 @@
 ### Telefon
 - mobbin.com — gerçek uygulama ekranları + akışlar (1. tercih)
 - refero.design — AI aramalı, tam akışlar (web + mobil)
-- screensdesign.com, pttrns.com (iOS), uisources.com (akış videoları)
+- screensdesign.com, uisources.com (akış videoları), pttrns.com (iOS; eski, güncel olmayabilir)
 - Apple HIG (developer.apple.com/design), Material 3 (m3.material.io) — platform davranış kuralları
 
 ### Web
@@ -28,7 +28,7 @@
 - İkon: lucide.dev, phosphoricons.com, SF Symbols (iOS)
 
 ## Repolar (DESIGN.md örnekleri)
-- github.com/VoltAgent/awesome-design-md — getdesign.md; Stripe/Linear/Vercel vb. tarz dosyaları. `npx getdesign` ile projeye indirilebilir.
+- github.com/VoltAgent/awesome-design-md — getdesign.md; Stripe/Linear/Vercel vb. tarz dosyaları. Dosyayı repodan/siteden kopyala (getdesign CLI de var; kullanmadan önce README'deki güncel komuta bak). Marka tarzını ilham olarak kullan, logo/marka öğesi kopyalama.
 - github.com/meliwat/awesome-ios-design-md — mobil (SF Pro, bileşen ölçüleri, haptik)
 - github.com/google-labs-code/design.md — DESIGN.md format tanımı
 - github.com/VoltAgent/awesome-claude-design — tasarım sistemi ilhamları

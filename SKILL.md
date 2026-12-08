@@ -43,16 +43,27 @@ Kullanıcı kendi görsel yapıştırdıysa o en yüksek öncelikli referans.
 Zorunlu bölümler: kimlik cümlesi, renk token'ları (açık+koyu), tipografi ölçeği, boşluk ölçeği, köşe/gölge, hareket, bileşen kuralları, platform farkları, yasaklar, referans notları.
 Kullanıcıya kısaca göster (renk paleti + tipo + 1 örnek ekran tarifi), **onay almadan ekran koduna geçme.**
 
+## 3b. Token'ları koda dök (ekranlardan önce, tek kaynak)
+- Web: CSS değişkenleri (`:root` + `[data-theme=dark]` / `light-dark()`), Tailwind kullanılıyorsa `theme.extend` bunlara bağlanır.
+- Expo/RN: `theme/tokens.ts` (renk açık/koyu, boşluk, radius, tipografi) + `useColorScheme` ile tema; bileşenler sadece buradan okur.
+- Fontlar: web'de `next/font` veya Google Fonts; Expo'da `expo-font` / `@expo-google-fonts/*`. Font yüklenene kadar splash/yer tutucu, metin zıplamasın.
+- Koddaki her renk/boşluk/radius token'dan gelir. Sabit hex veya rastgele px görürsen düzelt.
+
 ## 4. Ekranları tek tek yap
 - Ekran listesi çıkar, kritik akıştan başla (ürünün ana işi). Hepsini tek seferde yapma.
+- Görseller: gri kutu bırakma. Ürüne uygun gerçek görsel (Unsplash/Pexels lisanslı fotoğraf, ya da kimliğe uygun soyut kapak/illüstrasyon üret: SVG/CSS) kullan; ikonlar tek set (lucide / phosphor / SF Symbols), karışık set yok.
+- Metinler ürünün dilinde ve gerçekçi. Türkçe arayüzde: `lang="tr"` (büyük harf dönüşümü i→İ doğru olsun), font Türkçe karakterleri (ğ ş ı İ ç ö ü) desteklemeli, uzun Türkçe kelimelere göre buton/sekme genişliği test edilmeli.
 - Her ekranda tüm durumlar: dolu, boş, yükleniyor (iskelet), hata, uzun içerik, çok kısa içerik.
 - Web/landing işi → `design-taste-frontend` skill'i; uygulama ekranları/ürün arayüzü → `impeccable` skill'i. İkisi de DESIGN.md'ye uyar, çelişirse DESIGN.md kazanır.
+- Bu skill'ler kurulu değilse: `references/kurallar.md` tek başına yeter, aynı akışla devam et.
 
 ## 5. Gör, eleştir, düzelt (her ekranda)
 - Ekran görüntüsü al: telefon 390×844 (ve 360 genişlik dar test), web 1440 ve 768. Platform neyse onlar.
+- Expo projesinde: `npx expo start --web` ile web çıktısını 390×844'te görüntüle. Yerel bileşenler (`@expo/ui`, SwiftUI/Compose) web'de farklı görünür; onları ayrıca emülatör/cihazda kullanıcıya kontrol ettir, "web'de böyle göründü" diye not düş.
 - `impeccable` critique ile eleştir + `references/kurallar.md` → "Kontrol listesi"ni uygula.
 - En kötü 3 sorunu düzelt, tekrar görüntü al. Görsel kanıt olmadan "bitti" deme.
 - Tarayıcı testi hızlı ve odaklı: tüm kontroller tek betikte, bitince tarayıcıyı kapat.
+- Tasarruf: ekran görüntülerini tek betikte toplu al, düşük ölçekle bak; aynı ekranı 3 turdan fazla döndürme, kalan sorunları kullanıcıya listele.
 
 ## 6. Bitirirken
 - Tüm ekranlarda tutarlılık turu (`impeccable` polish).

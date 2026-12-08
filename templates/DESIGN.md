@@ -45,6 +45,15 @@
 - Boş / yükleniyor / hata durumu: <stil>
 - <Ürüne özel bileşenler: ör. oynatıcı, grafik, sohbet balonu>
 
+## Görseller ve ikonlar
+- İkon seti: <lucide | phosphor | SF Symbols> — tek set, çizgi kalınlığı <1.5/2>
+- Görsel dili: <gerçek fotoğraf | illüstrasyon | soyut kapak> — kaynak: <>
+- Yer tutucu gri kutu yok.
+
+## Dil
+- Arayüz dili: <Türkçe>; `lang` ayarlı, fontlar bu dilin karakterlerini destekliyor.
+- Ses tonu: <samimi "sen" | resmi "siz">; buton metinleri fiil ile (Kaydet, Dinle).
+
 ## Platform farkları
 - Telefon: <>
 - Web: <>

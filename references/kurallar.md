@@ -21,6 +21,13 @@
 - **Erişilebilirlik:** metin kontrastı ≥4.5:1, dokunma alanı ≥44pt (iOS) / 48dp (Android), odak halkası görünür, ekran okuyucu etiketleri.
 - **Koyu tema:** saf siyah/beyaz değil; yüzey kademeleri (zemin < kart < açılır panel), koyu temada gölge yerine açık yüzey.
 
+## Formlar, metin, yerel ayar
+- Etiket alanın üstünde (placeholder etiket değildir). Hata alanın altında, ne yapılacağını söyler ("En az 8 karakter"), alan terk edilince doğrula, yazarken değil.
+- Gönder butonu işlem sırasında yükleniyor durumuna geçer, çift tıklama engellenir; başarı/hata geri bildirimi görünür.
+- Yıkıcı eylem (sil) ikincil konumda, onay ister veya geri alınabilir (toast + Geri al).
+- Türkçe biçimler: `Intl.NumberFormat('tr-TR')` → 1.234,56; para ₺ sayıdan önce (₺1.249); tarih 8 Ara 2026; saat 24 saat.
+- Boş durum metni: ne olduğunu + neden boş olduğunu + tek eylem söyler ("Henüz şarkın yok. İlk şarkını oluştur").
+
 ## Platform
 ### Telefon (iOS + Android)
 - Gezinme: alt sekme çubuğu (3-5 sekme) veya yığın gezinme. Hamburger menü yok.
