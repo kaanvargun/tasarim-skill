@@ -1,6 +1,6 @@
 ---
 name: tasarim
-description: Genel tasarım yönergesi. HER uygulama/site/ekran işinde (web, telefon veya ikisi) arayüz kodu yazmadan ÖNCE oku. Yeni proje, yeni ekran, yeniden tasarım, "güzel görünsün", "tasarım sığ kaldı", "AI yapmış gibi" denince kullan. Referans toplama (Mobbin), DESIGN.md kurma, platform kuralları, eleştir-düzelt döngüsünü yönetir; impeccable ve design-taste-frontend skill'lerini doğru yerde çağırır.
+description: Genel tasarım yönergesi. HER uygulama/site/ekran işinde (web, telefon veya ikisi) arayüz kodu yazmadan ÖNCE oku. Yeni proje, yeni ekran, yeniden tasarım, "güzel görünsün", "tasarım sığ kaldı", "AI yapmış gibi" denince kullan. Referans toplama (ücretsiz Mobbin + Lazyweb + alternatifler), DESIGN.md kurma, platform kuralları, eleştir-düzelt döngüsünü yönetir; impeccable ve design-taste-frontend skill'lerini doğru yerde çağırır.
 ---
 
 # Tasarım yönergesi
@@ -30,10 +30,12 @@ Kullanıcı seçimlerini çoğu zaman **Tasarım Stüdyosu**'nda yapıp çıktı
 Ayrıntılı kurallar: `references/kurallar.md` → "Platform".
 
 ## 2. Referans topla (ATLAMA — en büyük fark buradan gelir)
-Sırayla dene:
-1. **Mobbin MCP** (`mcp__mobbin__*` araçları varsa): ürün türüne en yakın 4-6 uygulamayı ara, ilgili ekran ve akışları çek. Platform filtresini doğru ver (iOS / Android / Web).
-2. MCP yoksa/yetki yoksa: **yerleşik tarayıcıda https://mobbin.com** aç (oturum gerekirse kullanıcıdan pane'de giriş yapmasını iste), aynı aramayı yap, ekran görüntüsü al.
-3. Ek kaynaklar `references/kaynaklar.md`'de (web için Land-book/Godly/Awwwards; mobil için Refero/ScreensDesign).
+**Ücretsiz yol esastır.** Ücretli plan, kart veya deneme sürümü önerme/başlatma. Hedef: 2-3 kaynaktan toplam 6-10 iyi ekran.
+Sırayla dene (bir kaynak tıkanınca/limite takılınca bekleme, sonrakine geç):
+1. **Lazyweb MCP** (ücretsiz; `ToolSearch "lazyweb"` → `lazyweb_search` varsa): en az 2 arama yap — biri yapı ("onboarding checklist", "pricing three tiers"), biri his ("warm editorial music app"). Kurulu değilse kurulumu kullanıcıya öner (`references/kaynaklar.md`), beklemeden 2. adıma geç.
+2. **Mobbin ücretsiz katmanı, tarayıcıdan**: yerleşik tarayıcıda (`mcp__Claude_Browser__*`; yoksa Claude in Chrome) https://mobbin.com aç. Platformu seç (iOS / Android / Web), ürün türünü ara, açılabilen uygulama/ekranları gez, işe yarayanların ekran görüntüsünü al. Ücretsiz katman sınırlı (son eklenen birkaç uygulama, kısıtlı arama ve akış): kilitli içerikte ısrar etme. Giriş istenirse kullanıcıdan pane'de **ücretsiz hesapla** giriş yapmasını iste; şifreyi sen girme. `mcp__mobbin__*` araçları zaten bağlıysa (kullanıcı ücretli plan almış) onları kullan, yoksa önerme.
+3. **Ücretsiz alternatifler, tarayıcıdan** (`references/kaynaklar.md` → "Ücretsiz referans"): mobil için Refero, ScreensDesign, Screenlane, Collect UI; web için Land-book, Lapa Ninja, Godly, SaaS Pages, Saaspo, Nicely Done. En az birini mutlaka dene.
+Pratik: sayfayı `get_page_text`/`read_page` ile oku, yalnız görsel kanıt gereken ekranlarda screenshot al; her kaynağa en çok ~5 dk.
 
 Her referans için 1 satır not çıkar: **ne alınacak** (hiyerarşi, boşluk ritmi, akış adımı, etkileşim) ve **ne alınmayacak** (renk, logo, marka öğesi). Kopyalama yok, ilke çıkar.
 Kullanıcı kendi görsel yapıştırdıysa o en yüksek öncelikli referans.

@@ -175,7 +175,7 @@ main{display:flex;flex-direction:column;min-width:0}
   <details class="step"><summary><span class="n">5</span><span class="h">Referanslar</span><span class="v" id="v5"></span></summary>
   <div class="body">
     <p class="hint" id="mobsug"></p>
-    <p class="hint">Gözünü eğitmek için: <a href="https://mobbin.com" target="_blank" rel="noopener">Mobbin</a> · <a href="https://refero.design" target="_blank" rel="noopener">Refero</a> · <a href="https://land-book.com" target="_blank" rel="noopener">Land-book</a> · <a href="https://godly.website" target="_blank" rel="noopener">Godly</a> · <a href="https://getdesign.md" target="_blank" rel="noopener">getdesign.md</a></p>
+    <p class="hint">Gözünü eğitmek için: <a href="https://mobbin.com" target="_blank" rel="noopener">Mobbin</a> · <a href="https://refero.design" target="_blank" rel="noopener">Refero</a> · <a href="https://www.lazyweb.com" target="_blank" rel="noopener">Lazyweb</a> · <a href="https://screensdesign.com" target="_blank" rel="noopener">ScreensDesign</a> · <a href="https://land-book.com" target="_blank" rel="noopener">Land-book</a> · <a href="https://godly.website" target="_blank" rel="noopener">Godly</a> · <a href="https://getdesign.md" target="_blank" rel="noopener">getdesign.md</a></p>
     <label class="f">Uygulama / ekran / bağlantı<input type="text" id="rsrc" placeholder="ör. Spotify – çalma ekranı"></label>
     <div class="row2"><label class="f">Bundan al<input type="text" id="rtake" placeholder="büyük kapak, alt kontroller"></label><label class="f">Alma<input type="text" id="ravoid" placeholder="yeşil renk"></label></div>
     <div><button class="btn alt" id="radd">Referans ekle</button></div>
@@ -390,7 +390,7 @@ function design(){
 }
 function prompt(){const t=TYPES[S.type];return `tasarim skill'ini yükle ve ona göre çalış. Aşağıdaki DESIGN.md benim seçimlerim: proje köküne kaydet, tüm arayüz işinde buna uy, çelişen her şeyde DESIGN.md kazanır.
 Platform: ${LBL('platform',S.platform)}.
-1) Mobbin'den (MCP ya da tarayıcı) şu uygulamalara ve referans listesine bak: ${t.mob}. Her biri için alınacak ilkeyi bir satır yaz.
+1) Ücretsiz kaynaklardan (Lazyweb MCP varsa; tarayıcıdan Mobbin ücretsiz katmanı + Refero/Land-book gibi alternatifler; ücretli plan önerme) şu uygulamalara ve referans listesine bak: ${t.mob}. Her biri için alınacak ilkeyi bir satır yaz.
 2) Ekran listesini çıkar, ana akıştan başla, ekranları tek tek yap.
 3) Her ekranı ${S.platform==='web'?'1440 ve 768':S.platform==='telefon'?'390×844 ve 360':'390×844 ve 1440'} genişlikte görüntüle, impeccable critique ile kontrol et, en kötü 3 sorunu düzelt.
 4) "Önizleme geri bildirimi" bölümündeki beğenmediklerimi hiçbir ekranda tekrarlama.
