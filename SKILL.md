@@ -62,9 +62,10 @@ Kullanıcıya kısaca göster (renk paleti + tipo + 1 örnek ekran tarifi), **on
 ## 5. Gör, eleştir, düzelt (her ekranda)
 - Ekran görüntüsü al: telefon 390×844 (ve 360 genişlik dar test), web 1440 ve 768. Platform neyse onlar.
 - Expo projesinde: `npx expo start --web` ile web çıktısını 390×844'te görüntüle. Yerel bileşenler (`@expo/ui`, SwiftUI/Compose) web'de farklı görünür; onları ayrıca emülatör/cihazda kullanıcıya kontrol ettir, "web'de böyle göründü" diye not düş.
+- **Düzen kontrolü (her boyutta, görüntüden önce):** `references/duzen-kontrol.js`'i sayfada çalıştır (Playwright `page.evaluate` / yerleşik tarayıcı `javascript_tool`). Taşan yazı, üst üste binen buton, ortalanmamış buton yazısı, yatay kaydırma, küçük dokunma alanı listeler. Liste boşalana kadar düzelt (kurallar: `references/kurallar.md` → "Düzen sağlamlığı"). Uzun Türkçe metin ve 360 genişlikte de çalıştır.
 - `impeccable` critique ile eleştir + `references/kurallar.md` → "Kontrol listesi"ni uygula.
 - En kötü 3 sorunu düzelt, tekrar görüntü al. Görsel kanıt olmadan "bitti" deme.
-- Tarayıcı testi hızlı ve odaklı: tüm kontroller tek betikte, bitince tarayıcıyı kapat.
+- Tarayıcı testinde CLAUDE.md'deki test kurallarına uy (headless shell, tek betik, bitince kapat).
 - Tasarruf: ekran görüntülerini tek betikte toplu al, düşük ölçekle bak; aynı ekranı 3 turdan fazla döndürme, kalan sorunları kullanıcıya listele.
 
 ## 6. Bitirirken

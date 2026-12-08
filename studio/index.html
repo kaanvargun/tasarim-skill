@@ -51,7 +51,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .chip[data-s="1"]::before{content:"✓ "}.chip[data-s="-1"]::before{content:"✕ "}
 .hint{font-size:12px;color:var(--muted);margin:0}
 .warn{font-size:12px;color:#b3261e;margin:0}
-.btn{border:0;background:var(--ink);color:var(--panel);padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--ink);color:var(--panel);padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600}
 .btn.alt{background:var(--soft);color:var(--ink)}
 .btn.acc{background:var(--acc);color:var(--acc-ink)}
 .list{display:grid;gap:6px}
@@ -73,6 +73,7 @@ main{display:flex;flex-direction:column;min-width:0}
 .pop .r{display:flex;gap:6px}.pop .r .btn{flex:1;padding:7px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.jump.off{display:none!important}
 .jump{display:none;position:fixed;right:14px;bottom:14px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 /* ---- önizleme (kullanıcının token'ları) ---- */
 .pv{--r:12px;--u:14px;font-family:var(--bf);color:var(--ink2);transition-duration:var(--dur)}
@@ -86,12 +87,12 @@ main{display:flex;flex-direction:column;min-width:0}
 .web .wmain{flex:1;overflow:auto;padding:calc(var(--u)*2)}
 .web.top .wb{flex-direction:column}
 .cap{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
-.pv h2.ph{font-family:var(--hf);font-size:var(--h1);line-height:1.08;margin:0 0 calc(var(--u)*.4);color:var(--ink2);letter-spacing:-.015em}
+.pv h2.ph{font-family:var(--hf);font-size:var(--h1);line-height:1.2;margin:0 0 calc(var(--u)*.4);color:var(--ink2);letter-spacing:-.015em}
 .pv .kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2)}
 .pv .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--u)}
 .pv .av{width:34px;height:34px;border-radius:50%;background:var(--acc2);opacity:.85}
 .pv .hero{background:var(--surf2);border-radius:var(--r);padding:calc(var(--u)*1.3);box-shadow:var(--sh);border:var(--bd);margin-bottom:var(--u)}
-.pv .big{font-family:var(--hf);font-size:var(--h0);line-height:1;margin:6px 0;letter-spacing:-.02em}
+.pv .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em;padding-bottom:.08em;font-family:var(--hf);font-size:var(--h0);line-height:1.2;margin:6px 0;letter-spacing:-.02em}
 .pv .sub{color:var(--mut2);font-size:14px;margin:0 0 var(--u)}
 .pv .pb{background:var(--acc2);color:var(--accfg);border:0;padding:12px 18px;border-radius:var(--br);font-weight:600;cursor:pointer;box-shadow:var(--bsh)}
 .pv .pb:active{transform:scale(var(--press))}
@@ -123,7 +124,7 @@ main{display:flex;flex-direction:column;min-width:0}
 .pv .tbar strong{padding:0}
 .pv .tbar span.on{color:var(--ink2);font-weight:600}
 .pv .wl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:calc(var(--u)*1.5)}
-@media (max-width:1000px){.jump{display:block}.app{grid-template-columns:1fr}aside{position:static;height:auto}.stage{padding:16px}.phone{transform:scale(.9);transform-origin:top center}}
+@media (max-width:1000px){.jump{display:block}aside{padding-bottom:76px}.seg button,.btn{min-height:44px}.seg{flex-wrap:wrap}.seg button{flex:1 0 auto;min-width:44px}input[type=text],select{min-height:44px}.app{grid-template-columns:1fr}aside{position:static;height:auto}.stage{padding:16px}.phone{transform:scale(.9);transform-origin:top center}}
 </style>
 </head>
 <body>
@@ -291,6 +292,7 @@ function buildStatic(){
   $('radd').onclick=()=>{const s=$('rsrc').value.trim();if(!s)return;S.refs.push({s,t:$('rtake').value.trim(),a:$('ravoid').value.trim()});$('rsrc').value=$('rtake').value=$('ravoid').value='';upd();};
   $('refs').onclick=e=>{const i=e.target.dataset.del;if(i!=null){S.refs.splice(+i,1);upd();}};
   $('marks').onclick=e=>{const i=e.target.dataset.del;if(i!=null){S.marks.splice(+i,1);upd();}};
+  {const seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('jump').classList.toggle('off',seen.size>0);});[$('go').parentElement,document.querySelector('main')].forEach(el=>el&&io.observe(el));}
   $('jump').onclick=()=>{S.tab='pv';syncInputs();upd();document.querySelector('main').scrollIntoView({behavior:'smooth'});};
   $('go').onclick=()=>{S.tab='out';syncInputs();upd();window.scrollTo(0,0);};
   $('reset').onclick=()=>{if($('reset').dataset.ok){S=fresh();delete $('reset').dataset.ok;$('reset').textContent='Sıfırla';syncInputs();upd();}else{$('reset').dataset.ok=1;$('reset').textContent='Emin misin? Tekrar bas';setTimeout(()=>{delete $('reset').dataset.ok;$('reset').textContent='Sıfırla';},3000);}};
