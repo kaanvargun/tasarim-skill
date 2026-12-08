@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasarım Stüdyosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F1EA,#121110);--panel:light-dark(#FFFFFF,#1B1A18);--ink:light-dark(#16140F,#F1ECE2);
+--muted:light-dark(#6B655A,#A39C8F);--line:light-dark(#E2DCCF,#2E2B27);--acc:light-dark(#D9501F,#F06A3C);
+--acc-ink:#fff;--soft:light-dark(#EDE8DD,#24221F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:420px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);background:var(--panel);height:100vh;overflow:auto;position:sticky;top:0}
+.top{padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.top h1{font-size:22px}.top p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.step{border-bottom:1px solid var(--line)}
+.step>summary{list-style:none;cursor:pointer;padding:14px 22px;display:flex;gap:12px;align-items:center;font-weight:600}
+.step>summary::-webkit-details-marker{display:none}
+.step>summary .n{width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;flex:none}
+.step[open]>summary .n{background:var(--ink);color:var(--panel)}
+.step>summary .h{flex:1}.step>summary .v{font-weight:400;color:var(--muted);font-size:12px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{padding:2px 22px 20px;display:grid;gap:12px}
+label.f{display:grid;gap:5px;font-size:13px;font-weight:600}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{resize:vertical;min-height:64px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px;background:var(--bg)}
+.seg button{flex:1;border:0;background:none;padding:7px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ids{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.idc{border:1.5px solid var(--line);border-radius:10px;padding:0;cursor:pointer;background:var(--panel);text-align:left;overflow:hidden}
+.idc[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.idc .sw{height:46px;display:flex;align-items:flex-end;padding:6px 8px;gap:4px}
+.idc .sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.idc .sw b{margin-left:auto;font-size:18px;line-height:1}
+.idc div.t{padding:7px 9px 9px}.idc strong{display:block;font-size:13px}.idc span{font-size:11.5px;color:var(--muted);line-height:1.35;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.chip[data-s="1"]{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.chip[data-s="-1"]{background:#b3261e;border-color:#b3261e;color:#fff;text-decoration:line-through}
+.chip[data-s="1"]::before{content:"✓ "}.chip[data-s="-1"]::before{content:"✕ "}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.warn{font-size:12px;color:#b3261e;margin:0}
+.btn{border:0;background:var(--ink);color:var(--panel);padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.list{display:grid;gap:6px}
+.item{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+.item p{margin:0;flex:1}.item button{border:0;background:none;cursor:pointer;color:var(--muted)}
+.color{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.color input{width:34px;height:28px;border:1px solid var(--line);border-radius:6px;padding:0;background:none}
+a{color:var(--acc)}
+main{display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.bar .sp{flex:1}
+.tabs button{font-weight:600}
+.stage{flex:1;padding:28px;display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.stage.marking .pv [data-part]{outline:2px dashed var(--acc);outline-offset:2px;cursor:crosshair}
+.out{padding:22px;display:grid;gap:14px;max-width:980px;width:100%;margin:0 auto}
+.out pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font:12.5px/1.55 ui-monospace,Consolas,monospace;margin:0;max-height:60vh;overflow:auto}
+.pop{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;width:270px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:grid;gap:8px}
+.pop[hidden],.out[hidden],.stage[hidden]{display:none}
+.pop .r{display:flex;gap:6px}.pop .r .btn{flex:1;padding:7px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+/* ---- önizleme (kullanıcının token'ları) ---- */
+.pv{--r:12px;--u:14px;font-family:var(--bf);color:var(--ink2);transition-duration:var(--dur)}
+.pv *{transition:background-color var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.phone{width:350px;height:720px;border-radius:46px;border:10px solid #111;background:var(--bg2);overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#111;border-radius:20px;z-index:2}
+.phone .scr{flex:1;overflow:auto;padding:52px calc(var(--u)*1.2) 12px}
+.web{width:min(100%,940px);height:600px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.web .chrome{height:34px;background:#2a2a2a;display:flex;align-items:center;gap:6px;padding:0 12px}.web .chrome i{width:10px;height:10px;border-radius:50%;background:#555}
+.web .wb{flex:1;display:flex;min-height:0}
+.web .wmain{flex:1;overflow:auto;padding:calc(var(--u)*2)}
+.web.top .wb{flex-direction:column}
+.cap{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.pv h2.ph{font-family:var(--hf);font-size:var(--h1);line-height:1.08;margin:0 0 calc(var(--u)*.4);color:var(--ink2);letter-spacing:-.015em}
+.pv .kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2)}
+.pv .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--u)}
+.pv .av{width:34px;height:34px;border-radius:50%;background:var(--acc2);opacity:.85}
+.pv .hero{background:var(--surf2);border-radius:var(--r);padding:calc(var(--u)*1.3);box-shadow:var(--sh);border:var(--bd);margin-bottom:var(--u)}
+.pv .big{font-family:var(--hf);font-size:var(--h0);line-height:1;margin:6px 0;letter-spacing:-.02em}
+.pv .sub{color:var(--mut2);font-size:14px;margin:0 0 var(--u)}
+.pv .pb{background:var(--acc2);color:var(--accfg);border:0;padding:12px 18px;border-radius:var(--br);font-weight:600;cursor:pointer;box-shadow:var(--bsh)}
+.pv .pb:active{transform:scale(var(--press))}
+.pv .sb{background:transparent;color:var(--ink2);border:1.5px solid var(--line2);padding:11px 16px;border-radius:var(--br);font-weight:600;margin-left:8px}
+.pv .cps{display:flex;gap:8px;overflow:auto;margin-bottom:var(--u)}
+.pv .cp{flex:none;padding:7px 13px;border-radius:var(--br);background:var(--surf2);border:1px solid var(--line2);font-size:13px}
+.pv .cp.on{background:var(--ink2);color:var(--bg2);border-color:var(--ink2)}
+.pv .sec{display:flex;justify-content:space-between;align-items:baseline;margin:var(--u) 0 calc(var(--u)*.5)}
+.pv .sec h3{font-family:var(--hf);font-size:var(--h2)}.pv .sec a{font-size:13px;color:var(--acctx)}
+.pv .li{display:flex;gap:12px;align-items:center;padding:calc(var(--u)*.7) 0;border-bottom:1px solid var(--line2)}
+.pv .th{width:46px;height:46px;border-radius:calc(var(--r)*.7);flex:none}
+.pv .li b{display:block;font-weight:600;font-size:15px}.pv .li span{font-size:13px;color:var(--mut2)}
+.pv .li em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mut2)}
+.pv .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--u)}
+.pv .card{background:var(--surf2);border-radius:var(--r);padding:var(--u);box-shadow:var(--sh);border:var(--bd)}
+.pv .card .th{width:100%;height:90px;margin-bottom:10px}
+.pv .nav{display:flex;justify-content:space-around;padding:10px 6px 22px;background:var(--surf2);border-top:1px solid var(--line2)}
+.pv .nav.topn{order:-1;padding:12px 16px;border-top:0;border-bottom:1px solid var(--line2);justify-content:flex-start;gap:6px}
+.pv .nav div{display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--mut2)}
+.pv .nav.topn div{display:block;padding:6px 12px;border-radius:var(--br);font-size:13px}
+.pv .nav div.on{color:var(--acctx)}.pv .nav.topn div.on{background:var(--acc2);color:var(--accfg)}
+.pv .nav svg{width:22px;height:22px}.pv .nav.topn svg{display:none}
+.pv .side{width:210px;background:var(--surf2);border-right:1px solid var(--line2);padding:18px 12px;display:grid;align-content:start;gap:4px}
+.pv .side div{padding:9px 12px;border-radius:var(--br);font-size:14px;color:var(--mut2);display:flex;gap:10px;align-items:center}
+.pv .side svg{width:18px;height:18px}
+.pv .side div.on{background:var(--acc2);color:var(--accfg)}
+.pv .tbar{display:flex;align-items:center;gap:22px;padding:14px 26px;background:var(--surf2);border-bottom:1px solid var(--line2);font-size:14px;color:var(--mut2)}
+.pv .tbar strong,.pv .side strong{font-family:var(--hf);color:var(--ink2);font-size:18px;margin-right:auto;padding:0 12px 10px}
+.pv .tbar strong{padding:0}
+.pv .tbar span.on{color:var(--ink2);font-weight:600}
+.pv .wl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:calc(var(--u)*1.5)}
+@media (max-width:1000px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.stage{padding:16px}.phone{transform:scale(.9);transform-origin:top center}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="top"><h1>Tasarım Stüdyosu</h1><p>Ne istediğini seç, sağda canlı gör, Opus'a hazır DESIGN.md al.</p></div>
+
+  <details class="step" open><summary><span class="n">1</span><span class="h">Proje</span><span class="v" id="v1"></span></summary>
+  <div class="body">
+    <label class="f">Uygulama adı<input type="text" id="name" placeholder="ör. Sesim"></label>
+    <label class="f">Ne yapıyor, kim için?<textarea id="desc" placeholder="ör. Kullanıcı kendi sesini kaydediyor, uygulama onun sesiyle şarkı üretiyor. Müzik yapmayı seven gençler için."></textarea></label>
+    <div class="f"><label class="f" style="margin-bottom:5px">Platform</label><div class="seg" id="platform"></div></div>
+    <label class="f">Ürün türü <small>önizleme içeriği ve referans önerileri buna göre</small><select id="type"></select></label>
+  </div></details>
+
+  <details class="step"><summary><span class="n">2</span><span class="h">Kimlik</span><span class="v" id="v2"></span></summary>
+  <div class="body"><p class="hint">Bir yön seç; her şey ona göre ayarlanır, sonra 3. adımda ince ayar yap.</p><div class="ids" id="ids"></div></div></details>
+
+  <details class="step"><summary><span class="n">3</span><span class="h">İnce ayar</span><span class="v">renk, font, şekil, hareket</span></summary>
+  <div class="body">
+    <div class="row2" id="colors"></div>
+    <p class="warn" id="cwarn" hidden></p>
+    <div class="row2"><label class="f">Başlık fontu<select id="hf"></select></label><label class="f">Gövde fontu<select id="bf"></select></label></div>
+    <label class="f">Köşe yuvarlaklığı: <span id="rv"></span><input type="range" id="radius" min="0" max="28" step="2"></label>
+    <div class="f">Buton şekli<div class="seg" id="btn"></div></div>
+    <div class="f">Yoğunluk<div class="seg" id="density"></div></div>
+    <div class="f">Tipografi kontrastı<div class="seg" id="scale"></div></div>
+    <div class="f">Derinlik<div class="seg" id="shadow"></div></div>
+    <div class="f">Hareket<div class="seg" id="motion"></div></div>
+    <div class="f">Tema<div class="seg" id="theme"></div></div>
+    <div class="f">Telefonda gezinme<div class="seg" id="mnav"></div></div>
+    <div class="f">Web'de gezinme<div class="seg" id="wnav"></div></div>
+  </div></details>
+
+  <details class="step"><summary><span class="n">4</span><span class="h">İstiyorum / istemiyorum</span><span class="v" id="v4"></span></summary>
+  <div class="body">
+    <p class="hint">Tıkla: fark etmez → <b style="color:#1f7a4d">istiyorum</b> → <b style="color:#b3261e">istemiyorum</b>.</p>
+    <div class="chips" id="prefs"></div>
+    <label class="f">Ayrıca istediklerim<textarea id="want" placeholder="ör. Çalma ekranında dev albüm kapağı, dalga formu canlı oynasın"></textarea></label>
+    <label class="f">Kesinlikle istemediklerim<textarea id="nowant" placeholder="ör. Spotify'a benzemesin, yeşil kullanma"></textarea></label>
+    <div><button class="btn alt" id="markbtn">Önizlemede işaretle</button></div>
+    <p class="hint">İşaretleme açıkken önizlemedeki bir parçaya tıkla, beğendim / beğenmedim de, not yaz.</p>
+    <div class="list" id="marks"></div>
+  </div></details>
+
+  <details class="step"><summary><span class="n">5</span><span class="h">Referanslar</span><span class="v" id="v5"></span></summary>
+  <div class="body">
+    <p class="hint" id="mobsug"></p>
+    <p class="hint">Gözünü eğitmek için: <a href="https://mobbin.com" target="_blank" rel="noopener">Mobbin</a> · <a href="https://refero.design" target="_blank" rel="noopener">Refero</a> · <a href="https://land-book.com" target="_blank" rel="noopener">Land-book</a> · <a href="https://godly.website" target="_blank" rel="noopener">Godly</a> · <a href="https://getdesign.md" target="_blank" rel="noopener">getdesign.md</a></p>
+    <label class="f">Uygulama / ekran / bağlantı<input type="text" id="rsrc" placeholder="ör. Spotify – çalma ekranı"></label>
+    <div class="row2"><label class="f">Bundan al<input type="text" id="rtake" placeholder="büyük kapak, alt kontroller"></label><label class="f">Alma<input type="text" id="ravoid" placeholder="yeşil renk"></label></div>
+    <div><button class="btn alt" id="radd">Referans ekle</button></div>
+    <div class="list" id="refs"></div>
+  </div></details>
+
+  <div class="body" style="padding-top:16px"><button class="btn acc" id="go">Çıktıyı gör →</button><button class="btn alt" id="reset" style="margin-top:4px">Sıfırla</button></div>
+</aside>
+
+<main>
+  <div class="bar">
+    <div class="seg tabs" id="tab"></div>
+    <span class="sp"></span>
+    <div class="seg" id="view"></div>
+    <div class="seg" id="pmode"></div>
+  </div>
+  <div id="pvwrap" class="stage"></div>
+  <div id="outwrap" class="out" hidden>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="font-size:20px;flex:1">Opus'a ver</h2>
+      <button class="btn acc" data-copy="all">Hepsini kopyala</button><button class="btn alt" data-copy="design">Sadece DESIGN.md</button></div>
+    <p class="hint">Yeni projede Claude'a yapıştır. "Hepsini kopyala" prompt + DESIGN.md'yi birlikte verir. Kopyalama çalışmazsa metni seçip kopyala.</p>
+    <pre id="outp"></pre>
+  </div>
+</main>
+</div>
+
+<div class="pop" id="pop" hidden>
+  <strong id="popt"></strong>
+  <div class="r"><button class="btn alt" data-v="1">👍 Beğendim</button><button class="btn alt" data-v="-1">👎 Beğenmedim</button></div>
+  <input type="text" id="popn" placeholder="Not (ne olsun / olmasın?)">
+  <div class="r"><button class="btn" id="pops">Kaydet</button><button class="btn alt" id="popc">Vazgeç</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const FONTS={"Fraunces":"400;600;700","DM Sans":"400;500;700","Space Grotesk":"400;500;700","Manrope":"400;600;700","Archivo":"400;600;800","Newsreader":"400;600","Source Sans 3":"400;600;700","Bricolage Grotesque":"400;600;700","Nunito Sans":"400;600;700","Space Mono":"400;700","Instrument Serif":"","Figtree":"400;600;700","Cormorant Garamond":"500;600;700","Jost":"400;500;600","Fredoka":"400;600;700","Nunito":"400;600;800","JetBrains Mono":"400;600","IBM Plex Sans":"400;500;600","Plus Jakarta Sans":"400;600;800","Syne":"500;700;800","Outfit":"400;600;700","Work Sans":"400;600","Sora":"400;600;700","Libre Caslon Text":"400;700"};
+const loaded=new Set();
+function loadFont(f){if(!f||loaded.has(f))return;loaded.add(f);const w=FONTS[f];const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+(w?':wght@'+w:'')+'&display=swap';document.head.appendChild(l);}
+
+// kimlik yönleri: [bgL,surfL,inkL,mutL, bgD,surfD,inkD,mutD, accent]
+const IDS={
+kaset:{n:"Kaset Stüdyo",d:"Sıcak, analog, el yapımı. Krem zemin, yanık turuncu.",c:["#F3EADB","#FBF5EA","#2A1E14","#7A6A58","#1A1410","#251D17","#F3E6D3","#A8977F","#E2582B"],hf:"Fraunces",bf:"DM Sans",r:12,btn:"yuvarlak",sh:"yumusak",mo:"sakin",de:"normal",sc:"orta",feel:"sıcak, analog, samimi"},
+gece:{n:"Gece Radyosu",d:"Siyah zemin, tek neon vurgu, büyük yazı.",c:["#F2F2EE","#FFFFFF","#0B0B0C","#5F5F5A","#0B0B0C","#161617","#F2F2F0","#8E8E88","#C6FF3D"],hf:"Space Grotesk",bf:"Manrope",r:6,btn:"kose",sh:"kenarlik",mo:"canli",de:"normal",sc:"yuksek",feel:"gece, enerjik, cesur"},
+isvicre:{n:"İsviçre Izgara",d:"Beyaz, siyah, keskin kırmızı. Izgara ve tipografi.",c:["#FFFFFF","#F4F4F2","#0A0A0A","#5C5C5C","#0E0E0E","#191919","#F5F5F5","#9A9A9A","#FF3B1F"],hf:"Archivo",bf:"Archivo",r:0,btn:"kose",sh:"yok",mo:"sakin",de:"sik",sc:"yuksek",feel:"net, disiplinli, modern"},
+defter:{n:"Kâğıt Defter",d:"Okuma ve yazı odaklı. Serif başlık, koyu yeşil.",c:["#FBF8F1","#FFFFFF","#1C1B19","#6E6A60","#161614","#201F1C","#EDE9DF","#A09B8E","#2F5D50"],hf:"Newsreader",bf:"Source Sans 3",r:6,btn:"yuvarlak",sh:"kenarlik",mo:"sakin",de:"ferah",sc:"orta",feel:"sakin, edebi, düşünceli"},
+pastel:{n:"Yumuşak Mercan",d:"Dostane, yuvarlak, mercan + adaçayı.",c:["#F7F2EA","#FFFFFF","#2B2622","#7D746B","#1B1816","#26221F","#F4ECE2","#AFA397","#F07856"],hf:"Bricolage Grotesque",bf:"Nunito Sans",r:22,btn:"hap",sh:"yumusak",mo:"canli",de:"ferah",sc:"orta",feel:"dostane, yumuşak, neşeli"},
+brutal:{n:"Brütalist",d:"Kalın kenarlık, sert gölge, sarı. Göz alıcı.",c:["#FFFDF5","#FFFFFF","#000000","#3D3D3D","#111111","#1C1C1C","#FFFDF5","#BDBDBD","#FFD400"],hf:"Space Grotesk",bf:"Space Mono",r:0,btn:"kose",sh:"sert",mo:"canli",de:"normal",sc:"yuksek",feel:"cesur, ham, eğlenceli"},
+doga:{n:"Sakin Doğa",d:"Sağlık, iyi yaşam. Adaçayı yeşili, serif dokunuş.",c:["#EEF1EA","#F8FAF6","#1F2A22","#66715F","#131813","#1C221C","#E6EDE3","#97A393","#4B7F52"],hf:"Instrument Serif",bf:"Figtree",r:16,btn:"hap",sh:"yumusak",mo:"sakin",de:"ferah",sc:"yuksek",feel:"huzurlu, doğal, güven veren"},
+luks:{n:"Lüks Minimal",d:"Bol boşluk, ince serif, bronz vurgu.",c:["#F5F3EF","#FFFFFF","#111111","#6F6A62","#0F0E0D","#191816","#F1EEE8","#A39D93","#8C6A3F"],hf:"Cormorant Garamond",bf:"Jost",r:2,btn:"kose",sh:"yok",mo:"sakin",de:"ferah",sc:"yuksek",feel:"zarif, sessiz, pahalı"},
+oyun:{n:"Canlı Oyunsu",d:"Tombul şekiller, iki parlak renk, ödül hissi.",c:["#FFF7E8","#FFFFFF","#1A1A2E","#6A6A80","#15152A","#202040","#FFF4E0","#A8A8C4","#FF5A5F"],hf:"Fredoka",bf:"Nunito",r:20,btn:"hap",sh:"sert",mo:"canli",de:"normal",sc:"orta",feel:"oyuncu, enerjik, ödüllendirici"},
+konsol:{n:"Teknik Konsol",d:"Geliştirici aracı hissi. Monospace, camgöbeği.",c:["#F3F5F8","#FFFFFF","#0E1116","#5A6573","#0E1116","#161B22","#D6E2EE","#7D8B9C","#1FB6D9"],hf:"JetBrains Mono",bf:"IBM Plex Sans",r:6,btn:"kose",sh:"kenarlik",mo:"sakin",de:"sik",sc:"dusuk",feel:"teknik, hassas, verimli"},
+guven:{n:"Kurumsal Güven",d:"Finans/iş. Lacivert, net, ölçülü.",c:["#F7F8FA","#FFFFFF","#0F1B2D","#5B6678","#0B1220","#131C2E","#E8EDF5","#8D99AE","#1E5EFF"],hf:"Plus Jakarta Sans",bf:"IBM Plex Sans",r:10,btn:"yuvarlak",sh:"yumusak",mo:"sakin",de:"normal",sc:"orta",feel:"güvenilir, net, profesyonel"},
+editor:{n:"Dergi / Editoryal",d:"Büyük serif başlık, siyah-beyaz, kırmızı ayraç.",c:["#F6F4EF","#FFFFFF","#121212","#5E5B55","#111111","#1A1A1A","#F2F0EA","#9E9A92","#C8102E"],hf:"Libre Caslon Text",bf:"Work Sans",r:0,btn:"kose",sh:"yok",mo:"sakin",de:"normal",sc:"yuksek",feel:"editoryal, otoriter, klasik"}
+};
+
+const TYPES={
+genel:{l:"Genel uygulama",app:"Uygulama",k:"Bugün",big:"12",bigs:"yeni öğe",sub:"Son girişinden bu yana",cta:"Devam et",chips:["Tümü","Yeni","Favoriler","Arşiv"],sec:"Son eklenenler",li:[["Proje taslağı","2 saat önce","3"],["Toplantı notları","Dün","8"],["Fikir listesi","Pzt","12"]],tabs:["Ana sayfa","Ara","Kayıtlı","Profil"],mob:"Notion, Things 3, Linear"},
+muzik:{l:"Müzik / ses",app:"Sesim",k:"Yeni şarkın hazır",big:"Gece Yolu",bigs:"",sub:"Senin sesinle · Lo-fi · 2:48",cta:"Dinle",chips:["Hepsi","Pop","Lo-fi","Akustik","Rap"],sec:"Şarkıların",li:[["Yaz Sonu","Akustik · 3:12","2 gün"],["Kırık Radyo","Lo-fi · 2:31","Pzt"],["Son Durak","Pop · 3:40","12 Kas"]],tabs:["Ana sayfa","Oluştur","Kütüphane","Profil"],mob:"Spotify, Suno, BandLab, Smule, Endel"},
+finans:{l:"Finans",app:"Cüzdan",k:"Toplam bakiye",big:"₺24.180",bigs:"",sub:"Bu ay +₺3.420",cta:"Para gönder",chips:["Tümü","Gelen","Giden","Abonelik"],sec:"Son işlemler",li:[["Market","Bugün 14:02","−₺412"],["Maaş","1 Ara","+₺38.000"],["Netflix","28 Kas","−₺229"]],tabs:["Özet","Kartlar","Analiz","Profil"],mob:"Revolut, Monzo, Cash App, Copilot"},
+sosyal:{l:"Sosyal",app:"Halka",k:"Akış",big:"Ece ve 4 kişi",bigs:"",sub:"Cumartesi pikniğine katılıyor",cta:"Katıl",chips:["Takip","Keşfet","Yakında","Etkinlik"],sec:"Önerilen kişiler",li:[["Deniz Kaya","3 ortak arkadaş","Takip et"],["Mert Ay","Kadıköy","Takip et"],["Zeynep T.","Yeni katıldı","Takip et"]],tabs:["Akış","Keşfet","Mesaj","Profil"],mob:"Instagram, BeReal, Partiful, Discord"},
+verim:{l:"Verimlilik",app:"Odak",k:"Bugün",big:"5 / 8",bigs:"görev",sub:"Odak süresi 2s 40dk",cta:"Görev ekle",chips:["Bugün","Yaklaşan","Projeler","Etiket"],sec:"Sıradaki",li:[["Sunum hazırla","10:30","Yüksek"],["E-postaları yanıtla","13:00","Orta"],["Spor","18:00","Kişisel"]],tabs:["Bugün","Takvim","Projeler","Ayarlar"],mob:"Things 3, Todoist, Linear, Structured"},
+saglik:{l:"Sağlık / iyi yaşam",app:"Nefes",k:"Günlük ritim",big:"7s 20dk",bigs:"uyku",sub:"Dünden 25 dk daha fazla",cta:"Meditasyona başla",chips:["Uyku","Nefes","Hareket","Ruh hali"],sec:"Senin için",li:[["Sabah nefesi","5 dk","Yeni"],["Uyku hikâyesi","20 dk","Popüler"],["Esneme","10 dk","Önerilen"]],tabs:["Bugün","Keşfet","İlerleme","Profil"],mob:"Calm, Headspace, Oura, Gentler Streak"},
+ticaret:{l:"E-ticaret",app:"Raf",k:"Sepetin",big:"₺1.249",bigs:"",sub:"Kargo bedava · Yarın kapında",cta:"Satın al",chips:["Hepsi","Giyim","Ev","Kozmetik","İndirim"],sec:"Senin için seçtik",li:[["Keten gömlek","₺649","%20"],["Seramik kupa","₺189","Yeni"],["Mum seti","₺411","Çok satan"]],tabs:["Keşfet","Ara","Sepet","Profil"],mob:"Shopify Shop, SSENSE, Glossier, Airbnb"},
+egitim:{l:"Eğitim",app:"Kelime",k:"Seri: 14 gün",big:"%68",bigs:"tamamlandı",sub:"B1 İngilizce · Ünite 4",cta:"Derse devam",chips:["Dersler","Tekrar","Sınav","Hikâyeler"],sec:"Bu hafta",li:[["Geçmiş zaman","12 dk","Tamam"],["Seyahat kelimeleri","8 dk","Yarım"],["Dinleme pratiği","15 dk","Kilitli"]],tabs:["Öğren","Pratik","Lig","Profil"],mob:"Duolingo, Brilliant, Speak, Quizlet"},
+ai:{l:"AI aracı",app:"Asistan",k:"Merhaba Ece",big:"Ne üretelim?",bigs:"",sub:"Son kullanım: logo fikirleri",cta:"Yeni istek",chips:["Yazı","Görsel","Ses","Kod"],sec:"Geçmiş",li:[["Logo fikirleri","Görsel · 4 sonuç","Dün"],["E-posta taslağı","Yazı","Pzt"],["Podcast girişi","Ses · 0:42","12 Kas"]],tabs:["Ana sayfa","Geçmiş","Şablonlar","Profil"],mob:"ChatGPT, Perplexity, Raycast, Arc Search"}
+};
+
+const PREFS=[["morgrad","Mor/pembe gradyan",-1],["glass","Cam (glassmorphism) kartlar",-1],["emoji","Emoji ikonlar",-1],["ortala","Her şeyi ortalamak",-1],["bounce","Zıplayan animasyon",-1],["glow","Parlama (glow) efekti",-1],["ucluk","3'lü eşit özellik kartları",-1],["vfont","Inter/Roboto gibi varsayılan font",-1],["bosmetin","Boş pazarlama metni",-1],
+["dev","Dev başlık tipografisi",0],["foto","Gerçek fotoğraflar",0],["illus","İllüstrasyonlar",0],["ikon3d","3D / shader efektleri",0],["mikro","Mikro animasyonlar",0],["gecis","Sayfa geçiş animasyonları",0],["haptik","Haptik titreşim",0],["iskelet","İskelet yükleme",0],["sheet","Alttan açılan panel (sheet)",0],["yogun","Yoğun veri / dashboard",0],["bosluk","Bol boşluk",0],["koyuv","Varsayılan koyu tema",0],["doku","Doku / grain",0],["tekel","Tek elle kullanım",0],["kart","Kart tabanlı düzen",0],["liste","Liste tabanlı düzen",0]];
+
+const OPT={platform:[["telefon","Telefon"],["web","Web"],["ikisi","İkisi"]],btn:[["kose","Köşeli"],["yuvarlak","Yuvarlak"],["hap","Hap"]],density:[["sik","Sıkı"],["normal","Normal"],["ferah","Ferah"]],scale:[["dusuk","Az"],["orta","Orta"],["yuksek","Çok"]],shadow:[["yok","Düz"],["yumusak","Yumuşak gölge"],["sert","Sert gölge"],["kenarlik","Kenarlık"]],motion:[["yok","Yok"],["sakin","Sakin"],["canli","Canlı"]],theme:[["acik","Açık"],["koyu","Koyu"],["ikisi","İkisi"]],mnav:[["alt","Alt sekme"],["ust","Üst sekme"]],wnav:[["ust","Üst çubuk"],["yan","Kenar çubuğu"]],tab:[["pv","Önizleme"],["out","Çıktı"]],view:[["telefon","Telefon"],["web","Web"],["ikisi","İkisi"]],pmode:[["acik","Açık"],["koyu","Koyu"]]};
+const LBL=(k,v)=>(OPT[k].find(o=>o[0]===v)||[,v])[1];
+const CL=[["bgL","Zemin (açık)"],["inkL","Yazı (açık)"],["bgD","Zemin (koyu)"],["inkD","Yazı (koyu)"],["acc","Vurgu"],["surfL","Kart (açık)"]];
+
+const KEY='tasarim-studyosu-v1';
+let S;
+function fromId(id,base){const p=IDS[id],c=p.c;return Object.assign(base||{},{id,bgL:c[0],surfL:c[1],inkL:c[2],mutL:c[3],bgD:c[4],surfD:c[5],inkD:c[6],mutD:c[7],acc:c[8],hf:p.hf,bf:p.bf,radius:p.r,btn:p.btn,shadow:p.sh,motion:p.mo,density:p.de,scale:p.sc});}
+function fresh(){const s={name:"",desc:"",platform:"ikisi",type:"genel",theme:"ikisi",mnav:"alt",wnav:"ust",prefs:{},want:"",nowant:"",refs:[],marks:[],tab:"pv",view:"ikisi",pmode:"acik"};PREFS.forEach(p=>s.prefs[p[0]]=p[2]);return fromId("kaset",s);}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.id||!IDS[S.id]){S=fresh();}else{const f=fresh();for(const k in f)if(!(k in S))S[k]=f[k];}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+// yardımcılar
+function lum(h){const n=parseInt(h.slice(1),16),a=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*a[0]+.7152*a[1]+.0722*a[2];}
+function ctr(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+const accFg=a=>ctr(a,"#000000")>=ctr(a,"#FFFFFF")?"#000000":"#FFFFFF";
+const RATIO={dusuk:1.2,orta:1.3,yuksek:1.45},UNIT={sik:10,normal:14,ferah:20};
+
+function seg(key,onSet){const el=$(key);el.innerHTML=OPT[key].map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${S[key]===o[0]}">${o[1]}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));onSet&&onSet();upd();};}
+
+function buildStatic(){
+  $('type').innerHTML=Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.l}</option>`).join('');
+  const fo=Object.keys(FONTS).map(f=>`<option>${f}</option>`).join('');$('hf').innerHTML=fo;$('bf').innerHTML=fo;
+  $('ids').innerHTML=Object.entries(IDS).map(([k,p])=>`<button type="button" class="idc" data-id="${k}"><div class="sw" style="background:${p.c[0]};color:${p.c[2]};font-family:'${p.hf}'"><i style="background:${p.c[2]}"></i><i style="background:${p.c[8]}"></i><i style="background:${p.c[4]}"></i><b>Aa</b></div><div class="t"><strong>${p.n}</strong><span>${p.d}</span></div></button>`).join('');
+  Object.values(IDS).forEach(p=>{loadFont(p.hf)});
+  $('ids').onclick=e=>{const b=e.target.closest('.idc');if(!b)return;fromId(b.dataset.id,S);syncInputs();upd();};
+  $('colors').innerHTML=CL.map(([k,l])=>`<label class="color"><input type="color" data-k="${k}">${l}</label>`).join('');
+  $('colors').oninput=e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value.toUpperCase();if(k==='surfL')S.surfD=S.surfD;upd();};
+  $('prefs').innerHTML=PREFS.map(p=>`<button type="button" class="chip" data-k="${p[0]}">${p[1]}</button>`).join('');
+  $('prefs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const v=S.prefs[b.dataset.k]||0;S.prefs[b.dataset.k]=v===0?1:v===1?-1:0;upd();};
+  ['platform','btn','density','scale','shadow','motion','theme','mnav','wnav'].forEach(k=>seg(k));
+  seg('tab');seg('view');seg('pmode');
+  [['name','name'],['desc','desc'],['want','want'],['nowant','nowant']].forEach(([id,k])=>$(id).oninput=()=>{S[k]=$(id).value;upd(true);});
+  $('type').onchange=()=>{S.type=$('type').value;upd();};
+  $('hf').onchange=()=>{S.hf=$('hf').value;upd();};$('bf').onchange=()=>{S.bf=$('bf').value;upd();};
+  $('radius').oninput=()=>{S.radius=+$('radius').value;upd();};
+  $('radd').onclick=()=>{const s=$('rsrc').value.trim();if(!s)return;S.refs.push({s,t:$('rtake').value.trim(),a:$('ravoid').value.trim()});$('rsrc').value=$('rtake').value=$('ravoid').value='';upd();};
+  $('refs').onclick=e=>{const i=e.target.dataset.del;if(i!=null){S.refs.splice(+i,1);upd();}};
+  $('marks').onclick=e=>{const i=e.target.dataset.del;if(i!=null){S.marks.splice(+i,1);upd();}};
+  $('go').onclick=()=>{S.tab='out';syncInputs();upd();window.scrollTo(0,0);};
+  $('reset').onclick=()=>{if($('reset').dataset.ok){S=fresh();delete $('reset').dataset.ok;$('reset').textContent='Sıfırla';syncInputs();upd();}else{$('reset').dataset.ok=1;$('reset').textContent='Emin misin? Tekrar bas';}};
+  $('markbtn').onclick=()=>{marking=!marking;$('markbtn').textContent=marking?'İşaretlemeyi kapat':'Önizlemede işaretle';S.tab='pv';syncInputs();upd();};
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+  // işaretleme
+  $('pvwrap').addEventListener('click',e=>{if(!marking)return;const p=e.target.closest('[data-part]');if(!p)return;e.preventDefault();e.stopPropagation();openPop(p.dataset.part,e.clientX,e.clientY);},true);
+  $('pop').onclick=e=>{const v=e.target.dataset.v;if(v){popV=+v;$('pop').querySelectorAll('[data-v]').forEach(b=>b.className='btn '+(b.dataset.v===v?'':'alt'));}};
+  $('pops').onclick=()=>{if(!popV){toast('Beğendim veya beğenmedim seç');return;}S.marks.push({p:popP,v:popV,n:$('popn').value.trim(),ctx:LBL('view',curView)});$('pop').hidden=true;upd();toast('Kaydedildi');};
+  $('popc').onclick=()=>$('pop').hidden=true;
+}
+let marking=false,popP='',popV=0,curView='telefon';
+const PARTS={baslik:"Üst başlık",kahraman:"Ana kart (hero)",buton:"Birincil buton",ikincil:"İkincil buton",cipler:"Filtre çipleri",liste:"Liste satırları",gezinme:"Gezinme",kartlar:"Kart ızgarası",bolum:"Bölüm başlığı",tipo:"Büyük başlık tipografisi"};
+function openPop(p,x,y){popP=p;popV=0;$('popt').textContent=PARTS[p]||p;$('popn').value='';$('pop').querySelectorAll('[data-v]').forEach(b=>b.className='btn alt');const el=$('pop');el.hidden=false;el.style.left=Math.min(x,innerWidth-290)+'px';el.style.top=Math.min(y,innerHeight-200)+'px';$('popn').focus();}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600);}
+
+function syncInputs(){
+  $('name').value=S.name;$('desc').value=S.desc;$('want').value=S.want;$('nowant').value=S.nowant;$('type').value=S.type;$('hf').value=S.hf;$('bf').value=S.bf;$('radius').value=S.radius;
+  $('colors').querySelectorAll('input').forEach(i=>i.value=S[i.dataset.k]);
+  Object.keys(OPT).forEach(k=>{const el=$(k);if(el)el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));});
+}
+
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',b:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',c:'<path d="M4 5h16v14H4zM4 9h16"/>',d:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/>'};
+const icon=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${[IC.home,IC.b,IC.c,IC.d][i]}</svg>`;
+
+function vars(dark){
+  const bg=dark?S.bgD:S.bgL,ink=dark?S.inkD:S.inkL,mut=dark?S.mutD:S.mutL,surf=dark?S.surfD:S.surfL,a=S.acc;
+  const r=RATIO[S.scale],u=UNIT[S.density],line=`color-mix(in srgb, ${ink} 14%, ${bg})`;
+  const sh={yok:'none',yumusak:dark?'0 1px 0 rgba(255,255,255,.04)':'0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07)',sert:`4px 4px 0 ${ink}`,kenarlik:'none'}[S.shadow];
+  const bd=S.shadow==='kenarlik'||S.shadow==='sert'?`1.5px solid ${S.shadow==='sert'?ink:line}`:'0';
+  const br={kose:Math.min(S.radius,4)+'px',yuvarlak:Math.max(S.radius*.7,6)+'px',hap:'999px'}[S.btn];
+  const dur={yok:'0ms',sakin:'200ms',canli:'320ms'}[S.motion];
+  return `--bg2:${bg};--ink2:${ink};--mut2:${mut};--surf2:${surf};--acc2:${a};--accfg:${accFg(a)};--acctx:${ctr(a,bg)>=3?a:ink};--line2:${line};--sh:${sh};--bd:${bd};--bsh:${S.shadow==='sert'?`3px 3px 0 ${ink}`:'none'};--r:${S.radius}px;--br:${br};--u:${u}px;--h0:${Math.round(16*r**4)}px;--h1:${Math.round(16*r**3)}px;--h2:${Math.round(16*r)}px;--hf:'${S.hf}',serif;--bf:'${S.bf}',sans-serif;--dur:${dur};--ease:cubic-bezier(.2,.8,.2,1);--press:${S.motion==='canli'?.95:.98}`;
+}
+const thumbs=dark=>{const a=S.acc,i=dark?S.inkD:S.inkL,b=dark?S.surfD:S.surfL;return [`linear-gradient(135deg, ${a}, color-mix(in srgb, ${a} 50%, ${i}))`,`color-mix(in srgb, ${i} 18%, ${b})`,`color-mix(in srgb, ${a} 35%, ${b})`];};
+
+function phoneHTML(t,dark){
+  const th=thumbs(dark),ust=S.mnav==='ust';
+  const nav=`<div class="nav ${ust?'topn':''}" data-part="gezinme">${t.tabs.map((x,i)=>`<div class="${i===0?'on':''}">${icon(i)}${esc(x)}</div>`).join('')}</div>`;
+  return `<div class="pv phone" style="${vars(dark)}"><div class="notch"></div>${ust?`<div style="height:44px"></div>`+nav:''}<div class="scr">
+   <div class="hdr" data-part="baslik"><div><div class="kick">${esc(t.k)}</div><strong style="font-family:var(--hf);font-size:20px">${esc(S.name||t.app)}</strong></div><div class="av"></div></div>
+   <div class="hero" data-part="kahraman"><div class="th" style="width:100%;height:120px;background:${th[0]};margin-bottom:12px;border-radius:calc(var(--r)*.7)"></div>
+   <div class="big" data-part="tipo">${esc(t.big)} <small style="font-size:15px;font-family:var(--bf);color:var(--mut2)">${esc(t.bigs)}</small></div><p class="sub">${esc(t.sub)}</p>
+   <button class="pb" data-part="buton">${esc(t.cta)}</button><button class="sb" data-part="ikincil">Paylaş</button></div>
+   <div class="cps" data-part="cipler">${t.chips.map((c,i)=>`<span class="cp ${i===0?'on':''}">${esc(c)}</span>`).join('')}</div>
+   <div class="sec" data-part="bolum"><h3>${esc(t.sec)}</h3><a>Tümü</a></div>
+   <div data-part="liste">${t.li.map((l,i)=>`<div class="li"><div class="th" style="background:${th[i%3]}"></div><div><b>${esc(l[0])}</b><span>${esc(l[1])}</span></div><em>${esc(l[2])}</em></div>`).join('')}</div>
+  </div>${ust?'':nav}</div>`;
+}
+function webHTML(t,dark){
+  const th=thumbs(dark),yan=S.wnav==='yan',nm=esc(S.name||t.app);
+  const nav=yan?`<div class="side" data-part="gezinme"><strong>${nm}</strong>${t.tabs.map((x,i)=>`<div class="${i===0?'on':''}">${icon(i)}${esc(x)}</div>`).join('')}</div>`
+   :`<div class="tbar" data-part="gezinme"><strong>${nm}</strong>${t.tabs.map((x,i)=>`<span class="${i===0?'on':''}">${esc(x)}</span>`).join('')}<div class="av" style="width:30px;height:30px"></div></div>`;
+  return `<div class="pv web ${yan?'':'top'}" style="${vars(dark)}"><div class="chrome"><i></i><i></i><i></i></div><div class="wb">${nav}<div class="wmain">
+   <div class="kick" data-part="baslik">${esc(t.k)}</div><h2 class="ph" data-part="tipo">${esc(t.big)} ${esc(t.bigs)}</h2><p class="sub">${esc(t.sub)}</p>
+   <div class="wl"><div class="hero" data-part="kahraman"><div class="th" style="width:100%;height:150px;border-radius:calc(var(--r)*.7);background:${th[0]};margin-bottom:12px"></div><button class="pb" data-part="buton">${esc(t.cta)}</button><button class="sb" data-part="ikincil">Paylaş</button></div>
+   <div><div class="cps" data-part="cipler">${t.chips.map((c,i)=>`<span class="cp ${i===0?'on':''}">${esc(c)}</span>`).join('')}</div>
+   <div class="sec" data-part="bolum" style="margin-top:0"><h3>${esc(t.sec)}</h3><a>Tümü</a></div>
+   <div data-part="liste">${t.li.map((l,i)=>`<div class="li"><div class="th" style="background:${th[i%3]}"></div><div><b>${esc(l[0])}</b><span>${esc(l[1])}</span></div><em>${esc(l[2])}</em></div>`).join('')}</div></div></div>
+   <div class="grid" data-part="kartlar" style="margin-top:calc(var(--u)*1.5)">${t.li.map((l,i)=>`<div class="card"><div class="th" style="background:${th[(i+1)%3]};border-radius:calc(var(--r)*.6)"></div><b>${esc(l[0])}</b><div style="font-size:13px;color:var(--mut2)">${esc(l[1])}</div></div>`).join('')}</div>
+  </div></div></div>`;
+}
+
+function design(){
+  const t=TYPES[S.type],p=IDS[S.id],r=RATIO[S.scale],u=UNIT[S.density];
+  const want=PREFS.filter(x=>S.prefs[x[0]]===1).map(x=>x[1]),no=PREFS.filter(x=>S.prefs[x[0]]===-1).map(x=>x[1]);
+  const sz=k=>Math.round(16*r**k);
+  const L=[];const a=(...x)=>L.push(...x);
+  a(`# DESIGN.md — ${S.name||'(proje adı)'}`,'','> Projenin görsel kimliği. Arayüz koduna dokunan her iş önce bunu okur. Burada olmayan değer kullanılmaz; gerekirse önce buraya eklenir.','',
+  '## Kimlik',`- **Ürün:** ${S.desc||'(açıklama yok)'}`,`- **Ürün türü:** ${t.l}`,`- **Platform:** ${LBL('platform',S.platform)}${S.platform==='ikisi'?' (Expo + Expo Router + web, tek kod tabanı)':S.platform==='telefon'?' (Expo / React Native)':' (React + Tailwind + shadcn/ui)'}`,
+  `- **Kimlik yönü:** ${p.n} — ${p.d}`,`- **His:** ${p.feel}`,'',
+  '## Renk',`Tema: ${LBL('theme',S.theme)}`,'','| Token | Açık | Koyu | Kullanım |','|---|---|---|---|',
+  `| bg | ${S.bgL} | ${S.bgD} | zemin |`,`| surface | ${S.surfL} | ${S.surfD} | kart, panel |`,`| text | ${S.inkL} | ${S.inkD} | ana metin |`,`| text-muted | ${S.mutL} | ${S.mutD} | ikincil metin |`,
+  `| border | text %14 + bg | aynı formül | ayraç, kenarlık |`,`| accent | ${S.acc} | ${S.acc} | birincil eylem — ekranda tek, az kullan |`,`| accent-fg | ${accFg(S.acc)} | ${accFg(S.acc)} | vurgu üstü metin |`,
+  '- success/warning/danger: accent ile çakışmayan, aynı doygunlukta tonlar seç ve buraya ekle.','',
+  '## Tipografi',`- Başlık: **${S.hf}** · Gövde: **${S.bf}** (Google Fonts)`,`- Ölçek oranı ${r} (${LBL('scale',S.scale)} kontrast): display ${sz(4)}px, h1 ${sz(3)}px, h2 ${sz(2)}px, h3 ${sz(1)}px, body 16px, small 14px, caption 12px`,
+  '- Hiyerarşi boyut ve ağırlıkla kurulur, renkle değil. Satır yüksekliği: başlık 1.1, gövde 1.5.','',
+  '## Boşluk, köşe, derinlik',`- Yoğunluk: ${LBL('density',S.density)} — temel birim ${u}px; ölçek 4, 8, 12, 16, 24, 32, 48, 64`,`- Ekran kenarı: telefon ${Math.round(u*1.2)}px, web ${u*2}px`,
+  `- Radius: kart ${S.radius}px, buton ${LBL('btn',S.btn)}${S.btn==='hap'?' (999px)':''}, küçük öğe ${Math.round(S.radius*.6)}px`,
+  `- Derinlik: ${LBL('shadow',S.shadow)}${S.shadow==='sert'?' — 4px 4px 0 text rengi, 1.5px kenarlık':S.shadow==='kenarlik'?' — gölge yok, 1.5px border':S.shadow==='yumusak'?' — 0 1px 2px /5%, 0 8px 24px /7%; koyu temada gölge yerine açık yüzey':' — gölge ve kenarlık yok, ayrım boşluk ve yüzey rengiyle'}`,'',
+  '## Hareket',`- ${LBL('motion',S.motion)}: ${S.motion==='yok'?'animasyon yok, sadece anlık durum değişimi':S.motion==='sakin'?'150–250ms, cubic-bezier(.2,.8,.2,1); sadece durum değişimi ve geçişler':'250–350ms, cubic-bezier(.2,.8,.2,1); basınca scale .95, liste girişinde kademeli; zıplama yok'}`,'- prefers-reduced-motion açıkken hareketleri kapat.','',
+  '## Gezinme ve platform');
+  if(S.platform!=='web')a(`- Telefon: ${LBL('mnav',S.mnav)} (3–5 sekme: ${t.tabs.join(', ')}). Ana eylem başparmak bölgesinde, güvenli alanlara uy, dokunma alanı ≥44pt.`);
+  if(S.platform!=='telefon')a(`- Web: ${LBL('wnav',S.wnav)}. Kırılımlar 360/768/1024/1440, klavyeyle tam kullanım, her tıklanabilirde hover + görünür odak halkası.`);
+  if(S.platform==='ikisi')a('- Aynı token ve bileşenler; düzen platforma göre: geniş ekranda kenar/üst çubuk, telefonda sekme. `Platform.select` ve `.web.tsx`.');
+  a('','## Bileşen kuralları',`- Birincil buton: accent zemin, accent-fg yazı, ${LBL('btn',S.btn).toLowerCase()} köşe; ekran başına bir tane.`,'- İkincil buton: şeffaf + border. Metin buton: sadece yazı.',
+  '- Kart: surface zemin, kart radius, derinlik kuralına göre.','- Liste satırı: küçük görsel + başlık + ikincil satır + sağda meta; satırlar arası ince border.','- Çip/filtre: seçili olan text zemin + bg yazı.',
+  '- Her ekranda durumlar: dolu, boş (açıklama + tek eylem), yükleniyor (iskelet), hata (ne oldu + tekrar dene).','');
+  a('## İstenenler');if(want.length)want.forEach(x=>a('- '+x));if(S.want)a('- '+S.want.replace(/\n+/g,'\n- '));if(!want.length&&!S.want)a('- (belirtilmedi)');
+  a('','## Yasaklar');no.forEach(x=>a('- '+x));if(S.nowant)a('- '+S.nowant.replace(/\n+/g,'\n- '));
+  if(S.marks.length){a('','## Önizleme geri bildirimi (kullanıcı işaretledi)');S.marks.forEach(m=>a(`- ${m.v>0?'👍 BEĞENDİ':'👎 BEĞENMEDİ'} — ${PARTS[m.p]||m.p} (${m.ctx})${m.n?': '+m.n:''}`));}
+  a('','## Referanslar',`- Mobbin'de bak: ${t.mob}`);
+  if(S.refs.length){a('','| Kaynak | Alınacak ilke | Alınmayacak |','|---|---|---|');S.refs.forEach(x=>a(`| ${x.s} | ${x.t||'-'} | ${x.a||'-'} |`));}
+  return L.join('\n');
+}
+function prompt(){const t=TYPES[S.type];return `tasarim skill'ini yükle ve ona göre çalış. Aşağıdaki DESIGN.md benim seçimlerim: proje köküne kaydet, tüm arayüz işinde buna uy, çelişen her şeyde DESIGN.md kazanır.
+Platform: ${LBL('platform',S.platform)}.
+1) Mobbin'den (MCP ya da tarayıcı) şu uygulamalara ve referans listesine bak: ${t.mob}. Her biri için alınacak ilkeyi bir satır yaz.
+2) Ekran listesini çıkar, ana akıştan başla, ekranları tek tek yap.
+3) Her ekranı ${S.platform==='web'?'1440 ve 768':S.platform==='telefon'?'390×844 ve 360':'390×844 ve 1440'} genişlikte görüntüle, impeccable critique ile kontrol et, en kötü 3 sorunu düzelt.
+4) "Önizleme geri bildirimi" bölümündeki beğenmediklerimi hiçbir ekranda tekrarlama.
+
+`;}
+async function copy(k){const txt=(k==='all'?prompt():'')+design();try{await navigator.clipboard.writeText(txt);toast('Kopyalandı');}catch(e){const r=document.createRange();r.selectNodeContents($('outp'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Kopyalama engellendi — metin seçildi, Ctrl+C');}}
+
+function upd(light){
+  save();
+  loadFont(S.hf);loadFont(S.bf);
+  const t=TYPES[S.type];
+  $('v1').textContent=(S.name||'')+(S.name?' · ':'')+LBL('platform',S.platform);$('v2').textContent=IDS[S.id].n;
+  const w=Object.values(S.prefs).filter(v=>v===1).length,n=Object.values(S.prefs).filter(v=>v===-1).length;$('v4').textContent=`${w} istiyorum · ${n} istemiyorum`;$('v5').textContent=S.refs.length?S.refs.length+' referans':'';
+  $('rv').textContent=S.radius+'px';
+  document.querySelectorAll('.idc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===S.id));
+  document.querySelectorAll('.chip').forEach(b=>b.dataset.s=S.prefs[b.dataset.k]||0);
+  const c1=ctr(S.inkL,S.bgL),c2=ctr(S.inkD,S.bgD),c3=ctr(accFg(S.acc),S.acc),cw=[];
+  if(c1<4.5)cw.push(`Açık temada yazı kontrastı düşük (${c1.toFixed(1)}:1, en az 4.5)`);if(c2<4.5)cw.push(`Koyu temada yazı kontrastı düşük (${c2.toFixed(1)}:1)`);if(c3<4.5)cw.push(`Vurgu üstü yazı kontrastı düşük (${c3.toFixed(1)}:1)`);
+  $('cwarn').hidden=!cw.length;$('cwarn').textContent=cw.join(' · ');
+  $('mobsug').innerHTML=`Mobbin'de şunlara bak: <b>${esc(t.mob)}</b>. Beğendiğin ekranı aşağıya ekle, ne alınacağını yaz.`;
+  $('refs').innerHTML=S.refs.map((r,i)=>`<div class="item"><p><b>${esc(r.s)}</b>${r.t?'<br>Al: '+esc(r.t):''}${r.a?'<br>Alma: '+esc(r.a):''}</p><button data-del="${i}" aria-label="Sil">✕</button></div>`).join('');
+  $('marks').innerHTML=S.marks.map((m,i)=>`<div class="item"><p>${m.v>0?'👍':'👎'} <b>${esc(PARTS[m.p]||m.p)}</b> <small>(${esc(m.ctx)})</small>${m.n?'<br>'+esc(m.n):''}</p><button data-del="${i}" aria-label="Sil">✕</button></div>`).join('');
+  $('pvwrap').hidden=S.tab!=='pv';$('outwrap').hidden=S.tab!=='out';
+  if(S.tab==='out'){$('outp').textContent=prompt()+design();return;}
+  if(light)return upd2();
+  upd2();
+}
+function upd2(){
+  const t=TYPES[S.type],dark=S.pmode==='koyu';
+  let v=S.view;if(S.platform==='telefon')v='telefon';if(S.platform==='web')v='web';curView=v;
+  $('view').style.display=S.platform==='ikisi'?'':'none';
+  let h='';if(v!=='web')h+=`<div>${phoneHTML(t,dark)}<div class="cap">Telefon · 390 genişlik</div></div>`;if(v!=='telefon')h+=`<div style="flex:1;min-width:min(100%,560px);max-width:940px">${webHTML(t,dark)}<div class="cap">Web · masaüstü</div></div>`;
+  $('pvwrap').innerHTML=h;$('pvwrap').classList.toggle('marking',marking);
+}
+buildStatic();syncInputs();upd();
+}
+</script>
+</body>
+</html>

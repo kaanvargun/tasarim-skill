@@ -1,0 +1,63 @@
+---
+name: tasarim
+description: Genel tasarım yönergesi. HER uygulama/site/ekran işinde (web, telefon veya ikisi) arayüz kodu yazmadan ÖNCE oku. Yeni proje, yeni ekran, yeniden tasarım, "güzel görünsün", "tasarım sığ kaldı", "AI yapmış gibi" denince kullan. Referans toplama (Mobbin), DESIGN.md kurma, platform kuralları, eleştir-düzelt döngüsünü yönetir; impeccable ve design-taste-frontend skill'lerini doğru yerde çağırır.
+---
+
+# Tasarım yönergesi
+
+Sık görülen dert: tasarımlar sığ, jenerik, "AI yaptı" gibi kalıyor. Hedef: her projede **özgün kimliği olan, gerçek ürün kalitesinde** arayüz.
+Kural: "güzel yap" ile güzel olmaz. **Referans + yazılı tasarım sistemi + yasak listesi + ekran görüntüsüyle eleştiri** ile olur.
+
+## Kullanıcının Tasarım Stüdyosu
+Kullanıcı seçimlerini çoğu zaman **Tasarım Stüdyosu**'nda yapıp çıktıyı yapıştırır (kimlik, renk, font, istiyorum/istemiyorum, önizlemede 👍/👎 işaretleri, referanslar).
+- Dosya: `~/.claude/skills/tasarim/studio/index.html` (tarayıcıda açılır)
+- Mesajda stüdyo çıktısı (DESIGN.md) varsa: 0. ve 3. adımı ATLA, onu proje köküne kaydet, "Önizleme geri bildirimi" maddelerini kesin kural say.
+- Kimlik net değilse ve kullanıcı soru-cevapla uğraşmak istemiyorsa stüdyoyu öner.
+- 12 kimlik yönü stüdyoda tanımlı: Kaset Stüdyo, Gece Radyosu, İsviçre Izgara, Kâğıt Defter, Yumuşak Mercan, Brütalist, Sakin Doğa, Lüks Minimal, Canlı Oyunsu, Teknik Konsol, Kurumsal Güven, Dergi/Editoryal. 0. adımda yön önerirken bunlardan ürüne uyan 3'ünü ver (veya yenisini türet).
+
+## 0. Önce netleştir (tek soru turu, eksik olanları sor)
+- **Platform:** sadece web / sadece telefon / ikisi. Söylenmediyse sor.
+- **Ürün ne, kim kullanacak, ana iş akışı ne** (1 cümle).
+- **Kimlik/his:** kullanıcı vermediyse 3 farklı yön öner (ad + 1 cümle + renk/tipo özeti), seçtir.
+- Projede `DESIGN.md` varsa: oku, ona uy, bu adımları atla (sadece 4-5).
+
+## 1. Teknik temel (kullanıcı başka demediyse)
+| Platform | Yığın |
+|---|---|
+| Sadece web | Next.js veya Vite + React, Tailwind, shadcn/ui (+ Radix) |
+| Sadece telefon | Expo (React Native) + Expo Router, `@expo/ui` (SwiftUI/Compose) veya React Native Reusables |
+| İkisi | **Expo + Expo Router + web** tek kod tabanı. Platforma özel farklar `Platform.select` / `.web.tsx` ile |
+Ayrıntılı kurallar: `references/kurallar.md` → "Platform".
+
+## 2. Referans topla (ATLAMA — en büyük fark buradan gelir)
+Sırayla dene:
+1. **Mobbin MCP** (`mcp__mobbin__*` araçları varsa): ürün türüne en yakın 4-6 uygulamayı ara, ilgili ekran ve akışları çek. Platform filtresini doğru ver (iOS / Android / Web).
+2. MCP yoksa/yetki yoksa: **yerleşik tarayıcıda https://mobbin.com** aç (oturum gerekirse kullanıcıdan pane'de giriş yapmasını iste), aynı aramayı yap, ekran görüntüsü al.
+3. Ek kaynaklar `references/kaynaklar.md`'de (web için Land-book/Godly/Awwwards; mobil için Refero/ScreensDesign).
+
+Her referans için 1 satır not çıkar: **ne alınacak** (hiyerarşi, boşluk ritmi, akış adımı, etkileşim) ve **ne alınmayacak** (renk, logo, marka öğesi). Kopyalama yok, ilke çıkar.
+Kullanıcı kendi görsel yapıştırdıysa o en yüksek öncelikli referans.
+
+## 3. DESIGN.md yaz (kod yok, onay al)
+`templates/DESIGN.md` şablonunu proje köküne kopyala, doldur. İlham için getdesign.md (VoltAgent/awesome-design-md) dosyalarından kimliğe en yakını oku; mobil için awesome-ios-design-md.
+Zorunlu bölümler: kimlik cümlesi, renk token'ları (açık+koyu), tipografi ölçeği, boşluk ölçeği, köşe/gölge, hareket, bileşen kuralları, platform farkları, yasaklar, referans notları.
+Kullanıcıya kısaca göster (renk paleti + tipo + 1 örnek ekran tarifi), **onay almadan ekran koduna geçme.**
+
+## 4. Ekranları tek tek yap
+- Ekran listesi çıkar, kritik akıştan başla (ürünün ana işi). Hepsini tek seferde yapma.
+- Her ekranda tüm durumlar: dolu, boş, yükleniyor (iskelet), hata, uzun içerik, çok kısa içerik.
+- Web/landing işi → `design-taste-frontend` skill'i; uygulama ekranları/ürün arayüzü → `impeccable` skill'i. İkisi de DESIGN.md'ye uyar, çelişirse DESIGN.md kazanır.
+
+## 5. Gör, eleştir, düzelt (her ekranda)
+- Ekran görüntüsü al: telefon 390×844 (ve 360 genişlik dar test), web 1440 ve 768. Platform neyse onlar.
+- `impeccable` critique ile eleştir + `references/kurallar.md` → "Kontrol listesi"ni uygula.
+- En kötü 3 sorunu düzelt, tekrar görüntü al. Görsel kanıt olmadan "bitti" deme.
+- Tarayıcı testi hızlı ve odaklı: tüm kontroller tek betikte, bitince tarayıcıyı kapat.
+
+## 6. Bitirirken
+- Tüm ekranlarda tutarlılık turu (`impeccable` polish).
+- DESIGN.md'yi son hâliyle güncelle (yeni bileşen kuralları eklendiyse).
+
+## Kullanıcıyla konuşma
+- Seçenek sunarken görsel tarif ver, jargon değil ("koyu zemin, tek turuncu vurgu, büyük serif başlık").
+- Kullanıcı "beğenmedim" derse neyi beğenmediğini 2-3 seçenekle sor (boşluk mu, renk mi, yoğunluk mu).
