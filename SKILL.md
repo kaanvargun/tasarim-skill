@@ -37,6 +37,8 @@ Sırayla dene (bir kaynak tıkanınca/limite takılınca bekleme, sonrakine geç
 3. **Ücretsiz alternatifler, tarayıcıdan** (`references/kaynaklar.md` → "Ücretsiz referans"): mobil için Refero, ScreensDesign, Screenlane, Collect UI; web için Land-book, Lapa Ninja, Godly, SaaS Pages, Saaspo, Nicely Done. En az birini mutlaka dene.
 Pratik: sayfayı `get_page_text`/`read_page` ile oku, yalnız görsel kanıt gereken ekranlarda screenshot al; her kaynağa en çok ~5 dk.
 
+**Birebir referans uygulama varsa** ("X gibi olsun", "X ile aynı"): galerileri atla, `references/uygulamadan-cikarma.md`'yi uygula. Telefon bağlıysa adb ile ekran + arayüz ağacı (kesin dp ölçüleri), açık kaynak karşılığının tema dosyası, APK decode (aapt2 kaynakları, font dosyaları, çatı tespiti; JADX varsa kod), piksel örneğiyle doğrulama. Kullanıcı istemese de bu yolu kullan: tahmin değil ölçü verir. Bu durumda renk/düzen alınır; ad, logo, maskot, ikon dosyası alınmaz.
+
 Her referans için 1 satır not çıkar: **ne alınacak** (hiyerarşi, boşluk ritmi, akış adımı, etkileşim) ve **ne alınmayacak** (renk, logo, marka öğesi). Kopyalama yok, ilke çıkar.
 Kullanıcı kendi görsel yapıştırdıysa o en yüksek öncelikli referans.
 

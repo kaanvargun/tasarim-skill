@@ -49,6 +49,7 @@ Claude 3 kimlik yönü önerir, sen seçersin, gerisini yürütür.
 SKILL.md                  iş akışı
 references/kurallar.md    yasaklar, platform kuralları, kontrol listesi
 references/kaynaklar.md   referans siteleri, MCP'ler, repolar
+references/uygulamadan-cikarma.md  var olan uygulamadan tasarım çıkarma (adb + APK decode)
 templates/DESIGN.md       DESIGN.md şablonu
 studio/index.html         Tasarım Stüdyosu
 ```
