@@ -25,7 +25,12 @@ Kullanıcı "X uygulaması gibi olsun / birebir aynı" dediğinde ve X telefonda
 - Bulunan font ağırlıkları tipografi ölçeğini belirler (ör. yalnız 400/500/700 varsa 600 kullanma).
 
 ## 4. APK kodu
-- Compose renk/dp değerleri DEX'te; R8 ile gizlenir. `dexdump -d` ile sabit arama **çoğu zaman sonuç vermez** (Stremio 2.7.0'da 0 isabet). Gerçek çözüm JADX: rea `inspect_android_package` / `search_android_classes` için `REA_JADX_MCP_JAR` gerekir; yoksa kullanıcıya JADX kurulumunu öner (indirme onayı gerekir), bekleme, 1-2-5 ile devam et.
+- Compose renk/dp değerleri DEX'te, R8 ile gizli. Hex/long sabit araması (`dexdump`, ham bayt) **işe yaramaz**: Compose renkleri çoğu zaman `Color(r, g, b, a)` int dörtlüsüyle yazılır.
+- Araç: JADX CLI (github.com/skylot/jadx releases, `jadx-<sürüm>.zip`, Java 11+). Kurulu değilse indirme için kullanıcıdan onay al; `~/tools/jadx` altına aç. (rea'nın JADX araçları ayrıca `REA_JADX_MCP_JAR` ister; düz CLI yeterli.)
+- Çalıştır: `JADX_OPTS=-Xmx3g` ortam değişkeni + `jadx --no-res --no-imports -j 2 -d out base.apk`. Varsayılan ayarla bellek yetmeyip çöker; "finished with errors" normaldir.
+- Renk bulma: ekrandan örneklenen renklerin RGB üçlüsünü ara (regex `\(\s*123\s*,\s*91\s*,\s*245`). İsabet veren dosyalar tema sınıflarıdır; aynı arayüzü uygulayan tüm sınıflar (`implements <arayüz>`) = temaların hepsi.
+- Alan adları: gizlenmiş sınıfın `toString` metinleri düz kalır (`", accentBackgroundColor="` gibi); sıra = yapıcıdaki renk sırası.
+- Font: `R.font.<ad>` kullanan sınıf font ailesini ve ağırlıkları verir. Yazı boyutları (sp) gizli Compose kodunda genelde çözülmez; ölçüyü arayüz ağacından al.
 - Flutter: `libapp.so` için rea native akışı; RN: bundle metninde renk/stil ara.
 
 ## 5. Doğrulama
