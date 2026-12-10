@@ -45,6 +45,8 @@ Claude 3 kimlik yönü önerir, sen seçersin, gerisini yürütür.
 - Şu skill'ler kuruluysa onları da kullanır, değilse yine çalışır:
   [impeccable](https://github.com/pbakaus/impeccable) · [taste-skill](https://github.com/Leonxlnx/taste-skill)
 
+Web uygulamasını Android/iOS uygulamasına çevirmek (Capacitor) ve telefon/tablet/iPad hazırlığı için kardeş skill: [mobil-paketle-skill](https://github.com/kaanvargun/mobil-paketle-skill).
+
 ## Dosyalar
 ```
 SKILL.md                  iş akışı
