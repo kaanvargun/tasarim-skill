@@ -68,7 +68,7 @@ Kullanıcıya kısaca göster (renk paleti + tipo + 1 örnek ekran tarifi), **on
 - `impeccable` critique ile eleştir + `references/kurallar.md` → "Kontrol listesi"ni uygula.
 - En kötü 3 sorunu düzelt, tekrar görüntü al. Görsel kanıt olmadan "bitti" deme.
 - Tarayıcı testinde CLAUDE.md'deki test kurallarına uy (headless shell, tek betik, bitince kapat).
-- **Yerel telefon uygulaması (Compose/Kotlin, Swift):** görüntü `adb exec-out screencap`, öğe konumu `uiautomator dump` ile; ekranları tek betikte gez, küçültüp yan yana birleştir (PIL) ve tek seferde bak. Gerçek veriyle dene: telefondaki uygulama verisini (`run-as <paket> cat files/...`) emülatöre kopyala. Telefon kilit ekranında görünse de kullanıcı "kilit yok" dediyse `input keyevent KEYCODE_WAKEUP` + `wm dismiss-keyguard` ile açıp telefonda da bak. Ayrıntı: mobil-paketle → "4d".
+- **Yerel telefon uygulaması (Compose/Kotlin, Swift) ve iPhone/iPad ölçüleri:** test yöntemi (adb screencap, uiautomator dump, görüntüleri birleştirme, gerçek veriyle deneme, emülatörde iPhone/iPad ölçü matrisi) [cihaz-test](https://github.com/kaanvargun/cihaz-test-skill) skill'inde: onu yükle.
 - Denetimde `references/kurallar.md` → "Gözden kaçanlar" listesini madde madde kontrol et.
 - Tasarruf: ekran görüntülerini tek betikte toplu al, düşük ölçekle bak; aynı ekranı 3 turdan fazla döndürme, kalan sorunları kullanıcıya listele.
 

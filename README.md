@@ -45,7 +45,7 @@ Claude 3 kimlik yönü önerir, sen seçersin, gerisini yürütür.
 - Şu skill'ler kuruluysa onları da kullanır, değilse yine çalışır:
   [impeccable](https://github.com/pbakaus/impeccable) · [taste-skill](https://github.com/Leonxlnx/taste-skill)
 
-Web uygulamasını Android/iOS uygulamasına çevirmek (Capacitor) ve telefon/tablet/iPad hazırlığı için kardeş skill: [mobil-paketle-skill](https://github.com/kaanvargun/mobil-paketle-skill).
+Kardeş skill'ler: [mobil-paketle-skill](https://github.com/kaanvargun/mobil-paketle-skill) (web → Android/iOS, Capacitor), [yerel-uygulama-skill](https://github.com/kaanvargun/yerel-uygulama-skill) (Kotlin/Compose, iOS'a taşıma, SwiftUI), [cihaz-test-skill](https://github.com/kaanvargun/cihaz-test-skill) (telefonda/emülatörde test).
 
 ## Dosyalar
 ```
