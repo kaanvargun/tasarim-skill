@@ -24,6 +24,7 @@
 - **Koyu tema:** saf siyah/beyaz değil; yüzey kademeleri (zemin < kart < açılır panel), koyu temada gölge yerine açık yüzey.
 
 ## Düzen sağlamlığı (taşma, üst üste binme, ortalama)
+- Bileşen kütüphanesi (CSS sınıfları) önizleme sayfasından başka bir sayfaya taşınınca orada da düzen kontrolü yap: önizlemedeki global `*{box-sizing:border-box}` ve `span` yerine `div` gibi örtük varsayımlar hedef sayfada yoktur. Genişlik verilen bileşen kendi `display:block/inline-flex` ve `box-sizing` değerini taşısın (satır içi `span` genişliği yok sayar, içindeki 128px görsel taşar).
 Hiçbir öğe başka öğenin üstüne binmez, hiçbir yazı kutusundan taşmaz. Tasarım en dar ekranda (360) ve en uzun metinle doğrulanır.
 - **Buton içi:** `display:inline-flex; align-items:center; justify-content:center; gap`; yükseklik `min-height` ile (sabit `height` + dikey padding birlikte yok); `line-height:1` ya da yazının satır yüksekliğine uygun padding. İkon + yazı aynı eksende, ikon `flex-shrink:0`. RN'de `alignItems/justifyContent:'center'`, metne `numberOfLines`.
 - **Yapışkan (sticky) başlıklar:** tek düz listede her tarih/bölüm etiketi `sticky top-0` olursa kaydırınca üst üste biner. Her bölümü kendi kabına (`<section>`) koy; etiket yalnız kendi bölümü boyunca yapışsın.
