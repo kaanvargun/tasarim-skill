@@ -1,6 +1,6 @@
 ---
 name: tasarim
-description: Genel tasarım yönergesi. HER uygulama/site/ekran işinde (web, telefon veya ikisi) arayüz kodu yazmadan ÖNCE oku. Yeni proje, yeni ekran, yeniden tasarım, "güzel görünsün", "tasarım sığ kaldı", "AI yapmış gibi" denince kullan. Referans toplama (ücretsiz Mobbin + Lazyweb + alternatifler), DESIGN.md kurma, platform kuralları, eleştir-düzelt döngüsünü yönetir; impeccable ve design-taste-frontend skill'lerini doğru yerde çağırır.
+description: Genel tasarım yönergesi. HER uygulama/site/ekran işinde (web, telefon veya ikisi) arayüz kodu yazmadan ÖNCE oku. Yeni proje, yeni ekran, yeniden tasarım, "güzel görünsün", "tasarım sığ kaldı", "AI yapmış gibi", "eksik var mı denetle", "tablette/iPad'de düzen bozuk", "sığmıyor/taşıyor/üst üste biniyor" denince kullan. Referans toplama (ücretsiz Mobbin + Lazyweb + alternatifler), DESIGN.md kurma, platform kuralları, eleştir-düzelt döngüsünü yönetir; impeccable ve design-taste-frontend skill'lerini doğru yerde çağırır.
 ---
 
 # Tasarım yönergesi
@@ -8,9 +8,9 @@ description: Genel tasarım yönergesi. HER uygulama/site/ekran işinde (web, te
 Sık görülen dert: tasarımlar sığ, jenerik, "AI yaptı" gibi kalıyor. Hedef: her projede **özgün kimliği olan, gerçek ürün kalitesinde** arayüz.
 Kural: "güzel yap" ile güzel olmaz. **Referans + yazılı tasarım sistemi + yasak listesi + ekran görüntüsüyle eleştiri** ile olur.
 
-## Kullanıcının Tasarım Stüdyosu
+## Tasarım Stüdyosu
 Kullanıcı seçimlerini çoğu zaman **Tasarım Stüdyosu**'nda yapıp çıktıyı yapıştırır (kimlik, renk, font, istiyorum/istemiyorum, önizlemede 👍/👎 işaretleri, referanslar).
-- Dosya: `~/.claude/skills/tasarim/studio/index.html` (tarayıcıda açılır)
+- Dosya: `~/.claude/skills/tasarim/studio/index.html`
 - Mesajda stüdyo çıktısı (DESIGN.md) varsa: 0. ve 3. adımı ATLA, onu proje köküne kaydet, "Önizleme geri bildirimi" maddelerini kesin kural say.
 - Kimlik net değilse ve kullanıcı soru-cevapla uğraşmak istemiyorsa stüdyoyu öner.
 - 12 kimlik yönü stüdyoda tanımlı: Kaset Stüdyo, Gece Radyosu, İsviçre Izgara, Kâğıt Defter, Yumuşak Mercan, Brütalist, Sakin Doğa, Lüks Minimal, Canlı Oyunsu, Teknik Konsol, Kurumsal Güven, Dergi/Editoryal. 0. adımda yön önerirken bunlardan ürüne uyan 3'ünü ver (veya yenisini türet).
@@ -68,9 +68,13 @@ Kullanıcıya kısaca göster (renk paleti + tipo + 1 örnek ekran tarifi), **on
 - `impeccable` critique ile eleştir + `references/kurallar.md` → "Kontrol listesi"ni uygula.
 - En kötü 3 sorunu düzelt, tekrar görüntü al. Görsel kanıt olmadan "bitti" deme.
 - Tarayıcı testinde CLAUDE.md'deki test kurallarına uy (headless shell, tek betik, bitince kapat).
-- **Yerel telefon uygulaması (Compose/Kotlin, Swift):** görüntü `adb exec-out screencap`, öğe konumu `uiautomator dump` ile; ekranları tek betikte gez, küçültüp yan yana birleştir (PIL) ve tek seferde bak. Gerçek veriyle dene: telefondaki uygulama verisini (debug APK, `run-as <paket> cat files/...`) emülatöre kopyala. Tablet/iPad ölçülerini emülatörde `wm density 320` + `wm size <dp×2>` ile gez (iPhone SE 375×667, 15 393×852, Pro Max 430×932; iPad mini 744×1133, Air 820×1180, Pro 13" 1032×1376, yatayları; Split View 320/375/507/678), bitince `wm size reset`.
+- **Yerel telefon uygulaması (Compose/Kotlin, Swift):** görüntü `adb exec-out screencap`, öğe konumu `uiautomator dump` ile; ekranları tek betikte gez, küçültüp yan yana birleştir (PIL) ve tek seferde bak. Gerçek veriyle dene: telefondaki uygulama verisini (`run-as <paket> cat files/...`) emülatöre kopyala. Telefon kilit ekranında görünse de kullanıcı "kilit yok" dediyse `input keyevent KEYCODE_WAKEUP` + `wm dismiss-keyguard` ile açıp telefonda da bak. Ayrıntı: mobil-paketle → "4d".
 - Denetimde `references/kurallar.md` → "Gözden kaçanlar" listesini madde madde kontrol et.
 - Tasarruf: ekran görüntülerini tek betikte toplu al, düşük ölçekle bak; aynı ekranı 3 turdan fazla döndürme, kalan sorunları kullanıcıya listele.
+
+## 5b. Alt ajanlara devir
+- Arayüz yapan alt ajanın brief'ine bu skill'i tam akışla yaz: kimlik yönü, referans, DESIGN.md (kullanıcıya gösterilmeden ekran kodu YOK), `references/duzen-kontrol.js`, ekran görüntüsüyle eleştir-düzelt; ayrıca CLAUDE.md'deki test kuralları (headless shell, tek betik, bitince kapat). Aksi hâlde alt ajan sığ sonuç verir (bir oyun arayüzünde 30 tur sığ kaldı, tasarım baştan yapıldı).
+- Kullanıcı "tasarım konusunda her zaman" derse bu kural o proje için kalıcıdır.
 
 ## 6. Bitirirken
 - Tüm ekranlarda tutarlılık turu (`impeccable` polish).

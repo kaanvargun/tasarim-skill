@@ -35,7 +35,7 @@
 
 ## Hareket
 - Süreler: hızlı 150ms, normal 250ms, yavaş 400ms; easing: <ease-out / spring ayarı>
-- Ne zaman: <durum değişimi, gezinme geçişi>; reduced-motion'da kapalı.
+- Ne zaman: <durum değişimi, gezinme geçişi>. `prefers-reduced-motion`'da süs animasyonu kapanır.
 
 ## Bileşen kuralları
 - Buton: <birincil/ikincil/metin; yükseklik; ne zaman hangisi>

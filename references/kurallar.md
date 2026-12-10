@@ -13,6 +13,8 @@
 
 ## Temel ilkeler
 - **Tek kimlik fikri.** Her karar ona hizmet eder. Bir vurgu rengi, az kullanılır.
+- **Zenginlik ≠ yoksulluk, dekor ≠ zenginlik:** "sade" dendi diye çıplak bırakma (Ehliyet: "çok sade yapmışsın" diye kızdı; levha mavisi kahraman alanı, ikonlar, renkli plakalarla yayınlandı). Ama bayrak şeridi + silüet + kareli zemin + serif/italik karışımı da "eski halinden kötü" bulundu. Doğrusu: konunun kendi dünyasından az sayıda güçlü, kusursuz, birbirine uyumlu öğe; tek yazı tipi; menü/çubuk temaya uyumlu. Sadelik düzende olur, içerikte yoksulluk olmaz.
+- **Kalite sessizce düşmez:** hız/boyut için görsel kalite (doku, logo, kapak) kayıpsız yollarla (önbellek, WebP, ön yükleme) kazanılır; görüntüyü etkileyen küçültme önce/sonra kanıtıyla ve kullanıcıya söyleyerek yapılır.
 - **Hiyerarşi:** her ekranda 1 birincil eylem. Göz önce neye gidecek, sonra neye — bilinçli.
 - **Tipografi taşır:** boyut/ağırlık kontrastı ile hiyerarşi, renkle değil. Ölçek: 4-6 kademe.
 - **Boşluk ritmi:** 4 veya 8 tabanlı ölçek. İlgili öğeler yakın, gruplar arası net boşluk.
@@ -29,6 +31,8 @@ Hiçbir öğe başka öğenin üstüne binmez, hiçbir yazı kutusundan taşmaz.
 - **Yazı taşmasın:** buton yazısı kısa fiil (1-2 kelime). Sığmıyorsa sırayla: kısa metin → buton alt satıra iner (`flex-wrap`) → tam genişlik. Kırpma (`text-overflow:ellipsis`) sadece liste başlığı/dosya adı gibi yerlerde, butonda asla. Uzun kelime için `overflow-wrap:anywhere`.
 - **Yan yana butonlar:** kapsayıcı `display:flex; flex-wrap:wrap; gap:…` (margin ile aralık yok). Dar ekranda 2'den fazla buton yan yana sığmıyorsa dikey yığ, birincil üstte/tam genişlik.
 - **Flex/grid tuzağı:** metin içeren flex çocuğuna `min-width:0` (yoksa taşar); grid'de `minmax(0,1fr)`. Sabit genişlik (`width:320px`) yerine `max-width` + `%`/`fr`.
+- **Yüzen/sürüklenebilir düğmeler:** alt şerit ve açık kısayol çubuğunun üstüne inmez (çubuk açılınca otomatik yukarı kayar); menü, sohbet ya da oyun paneli açıkken gizlenir; aynı köşeyi paylaşan iki panelden biri açılınca öteki kapanır; her panelin kendi kapat (X) düğmesi var. Ortalanmış panel `transform` ile değil `margin-inline:auto` ile ortalanır (sheet animasyonu kaydırmasın). Kontrol: 4 boyutta tüm senaryolarda dikdörtgen çakışması sayan betik, sonuç 0.
+- **İçerikten genişleyen öğe sayfayı açmaz:** kayan (marquee, `width:max-content`) başlık, uzun URL, geniş tablo kendi kabında kırpılır/kaydırılır; ızgara `minmax(0,1fr)`, kap `overflow-x:hidden`. Testte 363 ve 360 px'te uzun başlıkla bak; masaüstü ya da kısa başlık sorunu yakalamaz.
 - **Mutlak konum az:** `position:absolute` yalnız rozet/ikon gibi küçük süslerde; düzen flex/grid ile. Sabit (fixed/sticky) çubuklar içeriği örtmesin: altına çubuk yüksekliği + safe-area kadar boşluk.
 - **Türkçe uzunluk:** Türkçe metin İngilizceden ~%30 uzun; tasarımı en uzun gerçek metinle dene (örn. "Değişiklikleri kaydet", büyük harfte "İ").
 - **Ölçek:** sistem yazı boyutu büyütülünce (iOS Dynamic Type, tarayıcı %200 yakınlaştırma) bozulmasın; yazı kutuları sabit yükseklikte olmasın.
@@ -64,6 +68,25 @@ Hiçbir öğe başka öğenin üstüne binmez, hiçbir yazı kutusundan taşmaz.
 - Haptik: önemli onaylarda hafif titreşim, her dokunuşta değil.
 - Liste performansı: FlashList/FlatList, görsel önbellek.
 - Yükleniyor: iskelet (skeleton), tam ekran spinner değil. Çekip yenileme.
+
+### Tablet / iPad (telefon uygulamasında da baştan düşün)
+- Telefon düzeni ortada dar sütun gibi kalmaz: ≥600dp yan gezinme şeridi (rail), ≥840dp iki bölme (liste + ayrıntı). Kırılma noktaları tek dosyada; pencere yüksekliği <480dp ise (yatay telefon) tablet düzeni yok.
+- Okuma/form sütunu en çok ~640dp, ortalı; ızgara sabit sütun değil uyarlanır (en küçük kart genişliğiyle).
+- iPad Split View / Slide Over: 320-678dp genişlikte de düzgün (telefon düzenine iner). Yatay ve dikey.
+- Harici klavye/trackpad: kısayollar (oynatıcıda Space, ←/→, Esc), imleçle üstüne gelince vurgu.
+- Kısa ekran (yükseklik ≤520, yatay telefon): tablet düzeni yok; avatar/halka/ipucu gibi süsler küçülür ya da gizlenir, içerik kaydırılabilir, birincil kontroller hep görünür.
+- Dar ama geniş-yüksek kapta (liste kolonu <380): başlık/düğme için container query ("Davet" yalnız ikon, başlık küçülür).
+- Video/oynatıcı: dikey ekranda altyazı/kontroller videonun hemen altında, ekranın dibinde değil; büyük ekranda altyazı yazısı video boyuyla büyür; yan panel açıkken içerik panelin solunda kalır.
+- Ölçüler ve test yöntemi: mobil-paketle → "Tablet / iPad".
+
+### Uygulama hissi (web kabuğu: Capacitor, PWA)
+- "Web sayfası gibi" iz yok: dokunma vurgusu, kaydırma çubuğu, sayfa esnemesi, arayüz yazısında seçme/uzun basma menüsü, çift dokunma yakınlaştırma kapalı (içerik metni seçilebilir kalır).
+- Durum çubuğu ve alt hareket çubuğunun arkası tema renginde, simgeleri temaya göre açık/koyu; içerik çentiğe/çubuklara girmez.
+- Açılış ekranı ve WebView arka planı tema renginde (beyaz flaş yok). Klavye açılınca yazma alanı görünür, alt menü gizlenir.
+- iOS'ta geri tuşu ve Toast yok: her alt ekranda görünür geri/kapat; bildirim/geri al için kendi çubuğun.
+- Profil/ayarlar alt sekme çubuğunda (başparmak), üst köşede değil.
+- Web'de "uygulamayı yükle" kartı birincil düğmeyi örtmez.
+- Uygulamaya çevirme ayrıntıları: mobil-paketle.
 
 ### Web
 - Duyarlı: 360 / 768 / 1024 / 1440 kırılımları. Mobil web'de telefon kurallarına yaklaş.
