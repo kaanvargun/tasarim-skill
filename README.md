@@ -7,6 +7,7 @@ Claude'a (Opus) yaptırdığın web ve telefon uygulamalarının "AI yapmış gi
 - AI slop yasak listesi (mor gradyan, glassmorphism, emoji ikon, Inter/Roboto, her şeyi ortalamak…).
 - Telefon (iOS/Android), web ve ikisi birden (Expo + web) için platform kuralları.
 - Her ekran için kontrol listesi, referans siteleri, MCP'ler, `DESIGN.md` şablonu.
+- "Gözden kaçanlar" listesi: dar ekran + büyük yazıda bölünen kelime/kesilen düğme, noktayla başlayan meta satırı, saydam alt çubuk, lekeye dönen dolu ikon, siyah boş durum, geri alınamayan silme…; yerel uygulama (adb) ve iPhone/iPad ölçü matrisiyle test.
 
 ## Kurulum
 ```bash

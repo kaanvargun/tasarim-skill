@@ -24,6 +24,8 @@
 ## Düzen sağlamlığı (taşma, üst üste binme, ortalama)
 Hiçbir öğe başka öğenin üstüne binmez, hiçbir yazı kutusundan taşmaz. Tasarım en dar ekranda (360) ve en uzun metinle doğrulanır.
 - **Buton içi:** `display:inline-flex; align-items:center; justify-content:center; gap`; yükseklik `min-height` ile (sabit `height` + dikey padding birlikte yok); `line-height:1` ya da yazının satır yüksekliğine uygun padding. İkon + yazı aynı eksende, ikon `flex-shrink:0`. RN'de `alignItems/justifyContent:'center'`, metne `numberOfLines`.
+- **Yapışkan (sticky) başlıklar:** tek düz listede her tarih/bölüm etiketi `sticky top-0` olursa kaydırınca üst üste biner. Her bölümü kendi kabına (`<section>`) koy; etiket yalnız kendi bölümü boyunca yapışsın.
+- **Dar başlıkta değişken alt yazı** (son görülme, yazıyor…, kişi durumu): en uzun gerçekçi metinle 360 px'de dene ("son görülme dün 23:54"). Önce kısalt ("bugün"ü at), yine sığmazsa kesme: gidip gelen kayan yazı (marquee, reduced-motion'da kapalı); tam metin detay ekranında.
 - **Yazı taşmasın:** buton yazısı kısa fiil (1-2 kelime). Sığmıyorsa sırayla: kısa metin → buton alt satıra iner (`flex-wrap`) → tam genişlik. Kırpma (`text-overflow:ellipsis`) sadece liste başlığı/dosya adı gibi yerlerde, butonda asla. Uzun kelime için `overflow-wrap:anywhere`.
 - **Yan yana butonlar:** kapsayıcı `display:flex; flex-wrap:wrap; gap:…` (margin ile aralık yok). Dar ekranda 2'den fazla buton yan yana sığmıyorsa dikey yığ, birincil üstte/tam genişlik.
 - **Flex/grid tuzağı:** metin içeren flex çocuğuna `min-width:0` (yoksa taşar); grid'de `minmax(0,1fr)`. Sabit genişlik (`width:320px`) yerine `max-width` + `%`/`fr`.
@@ -31,6 +33,20 @@ Hiçbir öğe başka öğenin üstüne binmez, hiçbir yazı kutusundan taşmaz.
 - **Türkçe uzunluk:** Türkçe metin İngilizceden ~%30 uzun; tasarımı en uzun gerçek metinle dene (örn. "Değişiklikleri kaydet", büyük harfte "İ").
 - **Ölçek:** sistem yazı boyutu büyütülünce (iOS Dynamic Type, tarayıcı %200 yakınlaştırma) bozulmasın; yazı kutuları sabit yükseklikte olmasın.
 - **Yatay kaydırma yok:** sayfa genişliği ekranı aşmaz (`document.documentElement.scrollWidth <= innerWidth`).
+
+## Gözden kaçanlar (gerçek uygulama denetiminden; ilk sürümde yap)
+- **Dar ekran + büyük yazı (360/320 genişlik, yazı 1.3):** uzun kelime ortasından bölünmesin: kutuya sığmayan en uzun kelimede yazı küçülür (en az %70), yine sığmazsa "…". Sekme etiketleri eşit genişlik + küçülme + aralarında boşluk ("KütüphaneKelimeler" bitişmesin). Açılır menü yazısı da önce küçülür.
+- **Yan yana iki düğme:** yarım genişliğe sığmıyorsa alt alta tam genişlik, birincil üstte (ölçerek karar ver, sabit eşik değil). Düğme yazısı asla "…" ile kesilmez.
+- **Ayraçlı meta satırı** ("3 dk · 2022 · kaynak · yapımcı"): alt satıra geçince satır noktayla başlamaz; nokta yalnız aynı satırdaki iki parça arasında.
+- **Saydam alt çubuk:** üstte kısa söndürme bandı, etiketlerin arkası opak (alttan geçen kart yazısı etiketle çakışmasın). Liste sonu bu bandın da üstünde biter; en sona kaydırınca son satır soluk kalmaz.
+- **Seçili = dolu ikon:** çizgi ikonu düz doldurunca iç çizgisi olanlar (pusula, ev, dişli) lekeye döner. Yolları birleştirip çift-tek (evenodd) dolgu kullan ya da dolu ikon setini al; seçili hâli ekran görüntüsünde gör.
+- **Görsel üstündeki ikonlar** (detay kapağındaki geri/paylaş/sil): açık renkli görselde kaybolur; üstte koyu geçiş şeridi.
+- **Boş/başlangıç durumları:** henüz bir şey yüklenmemiş gömülü tarayıcı/oynatıcı siyah boşluk bırakmasın (Android'de boş WebView çevresini de siyaha boyayabilir); yerine logo + tek cümle yönerge.
+- **Hiçbir şey yapmayan düğme olmaz:** iş yokken pasif görünüm (soluk çerçeve/yazı, tıklanmaz) ya da hiç gösterme.
+- **Silme:** liste öğesi silinince birkaç saniye "Silindi · Geri al" çubuğu (yerine geri koy). Toast değil, kendi bileşenin (ekran okuyucu için canlı bölge).
+- **Ana eylem başparmak bölgesinde:** kart sorup cevap alan ekranlarda (tekrar, quiz) kart ortada, cevap düğmeleri altta.
+- **Boş ad gösterme:** veriden gelen etiket boş/belirsizse ("und" dil kodu, adsız ses parçası) numaralı yedek ad ("Ses 1").
+- **Kod taraması (ekran görüntüsünden önce, 1 dk):** bileşenlerde sabit renk/ölçü (`Color(0x`, `12.dp` tema dışı), koda gömülü metin, eksik çeviri anahtarı (dil dosyalarını karşılaştır) — hepsi grep ile.
 
 ## Formlar, metin, yerel ayar
 - Etiket alanın üstünde (placeholder etiket değildir). Hata alanın altında, ne yapılacağını söyler ("En az 8 karakter"), alan terk edilince doğrula, yazarken değil.

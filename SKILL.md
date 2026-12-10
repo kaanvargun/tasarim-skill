@@ -68,6 +68,8 @@ Kullanıcıya kısaca göster (renk paleti + tipo + 1 örnek ekran tarifi), **on
 - `impeccable` critique ile eleştir + `references/kurallar.md` → "Kontrol listesi"ni uygula.
 - En kötü 3 sorunu düzelt, tekrar görüntü al. Görsel kanıt olmadan "bitti" deme.
 - Tarayıcı testinde CLAUDE.md'deki test kurallarına uy (headless shell, tek betik, bitince kapat).
+- **Yerel telefon uygulaması (Compose/Kotlin, Swift):** görüntü `adb exec-out screencap`, öğe konumu `uiautomator dump` ile; ekranları tek betikte gez, küçültüp yan yana birleştir (PIL) ve tek seferde bak. Gerçek veriyle dene: telefondaki uygulama verisini (debug APK, `run-as <paket> cat files/...`) emülatöre kopyala. Tablet/iPad ölçülerini emülatörde `wm density 320` + `wm size <dp×2>` ile gez (iPhone SE 375×667, 15 393×852, Pro Max 430×932; iPad mini 744×1133, Air 820×1180, Pro 13" 1032×1376, yatayları; Split View 320/375/507/678), bitince `wm size reset`.
+- Denetimde `references/kurallar.md` → "Gözden kaçanlar" listesini madde madde kontrol et.
 - Tasarruf: ekran görüntülerini tek betikte toplu al, düşük ölçekle bak; aynı ekranı 3 turdan fazla döndürme, kalan sorunları kullanıcıya listele.
 
 ## 6. Bitirirken
