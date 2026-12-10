@@ -83,3 +83,12 @@ Kullanıcıya kısaca göster (renk paleti + tipo + 1 örnek ekran tarifi), **on
 ## Kullanıcıyla konuşma
 - Seçenek sunarken görsel tarif ver, jargon değil ("koyu zemin, tek turuncu vurgu, büyük serif başlık").
 - Kullanıcı "beğenmedim" derse neyi beğenmediğini 2-3 seçenekle sor (boşluk mu, renk mi, yoğunluk mu).
+
+## Skill'i geliştir (her işte geçerli)
+Bu skill'le çalışırken aşağıdakilerden biri olursa işi bitirmeden önce:
+- **Yeni kritik bilgi:** uğraşarak bulunan bir çözüm, tuzak ya da yöntem (birkaç deneme gerektirdiyse, bir dahaki sefere zaman kazandıracaksa).
+- **Çelişki ya da eskime:** skill'deki bir kural gerçekte yanlış çıktı, araç/sürüm değişti, iki skill birbirini tutmuyor, kullanıcı tersini istedi.
+Yap:
+1. Kullanıcıya tek cümleyle bildir: ne bulundu, skill'in neresi değişecek.
+2. Bu SKILL.md'ye (uzunsa `references/` altına) kısa madde olarak yaz: doğru bölüme, tekrar etmeden; çelişkide eski maddeyi düzelt, yanına iki madde bırakma. Başka bir skill'in konusuysa onu güncelle.
+3. Projeye özel ayrıntı (dosya adı, tek seferlik durum) skill'e girmez; genel ders girer.
